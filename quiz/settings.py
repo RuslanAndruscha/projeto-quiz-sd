@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/3.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/3.2/ref/settings/
 """
-
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -62,6 +62,19 @@ AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
+
+SOCIALACCOUNT_QUERY_EMAIL = True
+SOCIALACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_EMAIL_UNKNOWN_ACCOUNTS = False
+
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'SCOPE': [
+            'profile',
+            'email',
+        ],
+    },
+}
 
 ROOT_URLCONF = 'quiz.urls'
 
@@ -147,3 +160,17 @@ CHANNEL_LAYERS = {
 }
 
 LOGIN_REDIRECT_URL = '/'
+
+# Sem configuração de SMTP, os e-mails continuam aparecendo no terminal.
+EMAIL_BACKEND = os.environ.get(
+    'UNIQUIZ_EMAIL_BACKEND',
+    'django.core.mail.backends.console.EmailBackend',
+)
+
+EMAIL_HOST = os.environ.get('UNIQUIZ_EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.environ.get('UNIQUIZ_EMAIL_PORT', '587'))
+EMAIL_USE_TLS = os.environ.get('UNIQUIZ_EMAIL_USE_TLS', 'True').lower() == 'true'
+EMAIL_HOST_USER = os.environ.get('UNIQUIZ_EMAIL_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('UNIQUIZ_EMAIL_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.environ.get('UNIQUIZ_DEFAULT_FROM_EMAIL', EMAIL_HOST_USER or 'UniQuiz <noreply@localhost>',)
+EMAIL_TIMEOUT = 10

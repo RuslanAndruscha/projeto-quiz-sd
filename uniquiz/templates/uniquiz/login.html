@@ -236,6 +236,10 @@
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="password" placeholder="••••••••" autocomplete="current-password" required>
             </div>
+
+            <p class="forgot-password">
+                <a href="{% url 'account_reset_password' %}">Esqueci minha senha</a>
+            </p>
             
             <button type="submit" class="btn-submit">Entrar na Plataforma</button>
         </form>
