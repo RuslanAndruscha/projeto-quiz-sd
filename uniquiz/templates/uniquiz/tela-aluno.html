@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -657,7 +658,7 @@
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
                     </svg>
-                    <span>{% if user.is_authenticated %}{{ user.pontuacao_total }}{% else %}0{% endif %} pts</span>
+                    <span>{% if user.is_authenticated %}{{ user.pontuacao_total|intcomma }}{% else %}0{% endif %} pts</span>
                 </div>
 
                 <div class="student-pill">
@@ -739,7 +740,7 @@
                 </span>
                 <div>
                     <span class="stat-label">Pontuação Acumulada</span>
-                    <span class="stat-value">{% if user.is_authenticated %}{{ user.pontuacao_total }}{% else %}0{% endif %} pontos</span>
+                    <span class="stat-value">{% if user.is_authenticated %}{{ user.pontuacao_total|intcomma }}{% else %}0{% endif %} pontos</span>
                 </div>
             </div>
 
@@ -855,24 +856,3 @@
                         <!-- Link desativado temporariamente com '#' até a rota de partida 1 vs 1 ser criada -->
                         <a href="{% url 'uniquiz:modo-competitivo' %}" class="btn-mode btn-mode--duel">
                             <span>Iniciar Partida 1 vs 1</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                                <polyline points="12 5 19 12 12 19"/>
-                            </svg>
-                        </a>
-                    </footer>
-                </article>
-            </div>
-        </section>
-    </main>
-
-    <!-- Rodapé -->
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <span>&copy; 2026 UniQuiz. Todos os direitos reservados.</span>
-            <a href="{% url 'uniquiz:home' %}">Voltar para a página inicial</a>
-        </div>
-    </footer>
-
-</body>
-</html>

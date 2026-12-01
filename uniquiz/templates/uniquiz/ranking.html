@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -400,15 +401,15 @@
                     </div>
                     <div class="stat-box">
                         <span class="stat-label">Score Global</span>
-                        <span class="stat-value stat-value--blue">{{ meu_resumo.pontuacao_ranking }} pts</span>
+                        <span class="stat-value stat-value--blue">{{ meu_resumo.pontuacao_ranking|intcomma }} pts</span>
                     </div>
                     <div class="stat-box">
                         <span class="stat-label">Pontos Acumulados</span>
-                        <span class="stat-value">{{ meu_resumo.pontuacao_total }} pts</span>
+                        <span class="stat-value">{{ meu_resumo.pontuacao_total|intcomma }} pts</span>
                     </div>
                     <div class="stat-box">
                         <span class="stat-label">Vitórias 1 vs 1</span>
-                        <span class="stat-value stat-value--green">{{ meu_resumo.vitorias_1v1 }}</span>
+                        <span class="stat-value stat-value--green">{{ meu_resumo.vitorias_1v1|intcomma }}</span>
                     </div>
                 </div>
             {% endif %}
@@ -417,7 +418,7 @@
         <section class="card">
             <div class="card-header">
                 <h2>Classificação dos Alunos</h2>
-                <span class="card-note">{{ total_alunos_ranking }} aluno{{ total_alunos_ranking|pluralize }} no ranking</span>
+                <span class="card-note">{{ total_alunos_ranking|intcomma }} aluno{{ total_alunos_ranking|pluralize }} no ranking</span>
             </div>
 
             {% if ranking %}
@@ -448,9 +449,9 @@
                                         {% endif %}
                                     </td>
                                     <td>{{ item.curso }}</td>
-                                    <td>{{ item.pontuacao_total }} pts</td>
-                                    <td class="wins-strong">{{ item.vitorias_1v1 }}</td>
-                                    <td class="score-strong">{{ item.pontuacao_ranking }} pts</td>
+                                    <td>{{ item.pontuacao_total|intcomma }} pts</td>
+                                    <td class="wins-strong">{{ item.vitorias_1v1|intcomma }}</td>
+                                    <td class="score-strong">{{ item.pontuacao_ranking|intcomma }} pts</td>
                                 </tr>
                             {% endfor %}
                         </tbody>
@@ -492,7 +493,7 @@
 
                                 <div class="cat-metrics">
                                     {% if cat.total_recente > 0 %}
-                                        <span>Acertos: <strong>{{ cat.acertos }}/{{ cat.total_recente }}</strong> ({{ cat.taxa_acerto }}%)</span>
+                                        <span>Acertos: <strong>{{ cat.acertos|intcomma }}/{{ cat.total_recente|intcomma }}</strong> ({{ cat.taxa_acerto }}%)</span>
                                         <span>Erros: <strong>{{ cat.taxa_erro }}%</strong> • Peso: <strong>{{ cat.peso }}x</strong></span>
                                     {% else %}
                                         <span>Nenhuma resposta registrada nesta categoria ainda.</span>

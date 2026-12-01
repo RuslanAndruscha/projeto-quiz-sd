@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -1203,7 +1204,7 @@
                 </span>
                 <div>
                     <span class="stat-label">Minhas Perguntas</span>
-                    <span class="stat-value" id="stat-total-questions">{{ perguntas|length }}</span>
+                    <span class="stat-value" id="stat-total-questions">{{ perguntas|length|intcomma }}</span>
                 </div>
             </div>
 
@@ -1215,7 +1216,7 @@
                 </span>
                 <div>
                     <span class="stat-label">Suas Categorias</span>
-                    <span class="stat-value" id="stat-total-categories">{{ categorias|length }}</span>
+                    <span class="stat-value" id="stat-total-categories">{{ categorias|length|intcomma }}</span>
                 </div>
             </div>
 
@@ -1295,7 +1296,7 @@
                             <div class="question-meta">
                                 <span class="tag tag-category">{{ pergunta.categoria.nome }}</span>
                                 <span class="tag tag-level-{{ pergunta.nivel }}">{{ pergunta.get_nivel_display }}</span>
-                                <span class="tag tag-points">{{ pergunta.pontuacao }} pts</span>
+                                <span class="tag tag-points">{{ pergunta.pontuacao|intcomma }} pts</span>
                                 {% if pergunta.autor %}
                                     <span class="tag tag-category">Prof. {{ pergunta.autor.first_name|default:pergunta.autor.username }} {{ pergunta.autor.last_name }}</span>
                                 {% endif %}

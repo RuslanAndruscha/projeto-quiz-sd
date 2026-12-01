@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -693,7 +694,7 @@
                 {% endif %}
             </h1>
             <p id="wait-subtitle">
-                Tema: <strong>{{ categoria_nome }}</strong> • Até <strong>{{ total_perguntas }} perguntas</strong> • <strong>{{ tempo_limite }}s</strong> por questão.
+                Tema: <strong>{{ categoria_nome }}</strong> • Até <strong>{{ total_perguntas|intcomma }} perguntas</strong> • <strong>{{ tempo_limite|intcomma }}s</strong> por questão.
             </p>
 
             {% if sala and sala.codigo and partida.status == 'aguardando' %}
@@ -722,7 +723,7 @@
                 </div>
 
                 <div class="vs-center">
-                    <span id="round-counter" class="round-pill">Pergunta 1 / {{ total_perguntas }}</span>
+                    <span id="round-counter" class="round-pill">Pergunta 1 / {{ total_perguntas|intcomma }}</span>
                     <div id="timer-circle" class="timer-circle">{{ tempo_limite }}</div>
                 </div>
 
@@ -834,6 +835,11 @@
             let activeJ1Id = JOGADOR1_ID;
             let activeJ2Id = JOGADOR2_ID;
 
+            function formatInt(value) {
+                const num = Number(value || 0);
+                return Number.isFinite(num) ? num.toLocaleString('pt-BR') : String(value);
+            }
+
             if (btnCopyCode && roomCodeEl) {
                 btnCopyCode.addEventListener('click', async () => {
                     try {
@@ -903,11 +909,11 @@
 
                 if (j1) {
                     j1NameEl.textContent = j1.id === USUARIO_ID ? `${j1.nome} (Você)` : j1.nome;
-                    j1ScoreEl.textContent = `${j1.acertos} acerto${j1.acertos === 1 ? '' : 's'} • ${Number(j1.tempo_corretas).toFixed(2)}s`;
+                    j1ScoreEl.textContent = `${formatInt(j1.acertos)} acerto${j1.acertos === 1 ? '' : 's'} • ${Number(j1.tempo_corretas).toFixed(2)}s`;
                 }
                 if (j2) {
                     j2NameEl.textContent = j2.id === USUARIO_ID ? `${j2.nome} (Você)` : j2.nome;
-                    j2ScoreEl.textContent = `${j2.acertos} acerto${j2.acertos === 1 ? '' : 's'} • ${Number(j2.tempo_corretas).toFixed(2)}s`;
+                    j2ScoreEl.textContent = `${formatInt(j2.acertos)} acerto${j2.acertos === 1 ? '' : 's'} • ${Number(j2.tempo_corretas).toFixed(2)}s`;
                 }
             }
 
@@ -932,11 +938,11 @@
                 setPlayerStatus(activeJ1Id, 'Respondendo...', false);
                 setPlayerStatus(activeJ2Id, 'Respondendo...', false);
 
-                roundCounterEl.textContent = `Pergunta ${msg.numero} / ${msg.total}`;
+                roundCounterEl.textContent = `Pergunta ${formatInt(msg.numero)} / ${formatInt(msg.total)}`;
                 qCategoryEl.textContent = q.categoria;
                 qLevelEl.textContent = q.nivel_display;
                 qLevelEl.className = `tag tag-lvl-${q.nivel}`;
-                qPointsEl.textContent = `${q.pontuacao} pts`;
+                qPointsEl.textContent = `${formatInt(q.pontuacao)} pts`;
                 qTextEl.textContent = q.texto;
 
                 roundFeedbackEl.classList.add('hidden');
@@ -1080,7 +1086,7 @@
 
                     const m1 = document.createElement('div');
                     m1.className = 'comp-metric';
-                    m1.innerHTML = `Acertos: <strong>${p.acertos}</strong> • Erros: <strong>${p.erros}</strong>`;
+                    m1.innerHTML = `Acertos: <strong>${formatInt(p.acertos)}</strong> • Erros: <strong>${formatInt(p.erros)}</strong>`;
 
                     const m2 = document.createElement('div');
                     m2.className = 'comp-metric';
@@ -1088,7 +1094,7 @@
 
                     const m3 = document.createElement('div');
                     m3.className = 'comp-metric';
-                    m3.innerHTML = `Pontos ganhos: <strong>+${Number(p.pontos || 0)} pts</strong>`;
+                    m3.innerHTML = `Pontos ganhos: <strong>+${formatInt(p.pontos || 0)} pts</strong>`;
 
                     card.append(name, m1, m2, m3);
                     comparisonGridEl.appendChild(card);
