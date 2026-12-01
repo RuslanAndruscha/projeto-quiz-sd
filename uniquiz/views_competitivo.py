@@ -19,6 +19,7 @@ from .models import (
     SalaCompetitiva,
 )
 from .views import credencial_requerida
+from django.core.paginator import Paginator
 
 TOTAL_PERGUNTAS_1V1 = 10
 TEMPO_LIMITE_PERGUNTA_1V1 = 15
@@ -308,7 +309,7 @@ def modo_competitivo(request):
             status='finalizada',
         )
         .select_related('categoria', 'jogador1', 'jogador2', 'vencedor', 'sala')
-        .order_by('-data_criacao')[:8]
+        .order_by('-data_criacao')
     )
 
     vitorias_total = PartidaCompetitiva.objects.filter(
@@ -316,7 +317,7 @@ def modo_competitivo(request):
         status='finalizada',
     ).count()
 
-    historico = []
+    historico_itens = []
     for partida in historico_qs:
         oponente = partida.jogador2 if partida.jogador1_id == request.user.id else partida.jogador1
         if partida.vencedor_id is None:
@@ -327,7 +328,7 @@ def modo_competitivo(request):
             desfecho = 'derrota'
 
         sala = getattr(partida, 'sala', None)
-        historico.append({
+        historico_itens.append({
             'id': partida.id,
             'data_criacao': partida.data_criacao,
             'categoria': partida.categoria.nome if partida.categoria else 'Modo Geral',
@@ -336,6 +337,9 @@ def modo_competitivo(request):
             'motivo': sala.motivo_encerramento if sala else 'normal',
         })
 
+    paginator = Paginator(historico_itens, 6)  #6 itens por página
+    page_obj = paginator.get_page(request.GET.get('page'))
+
     context = {
         'categorias_disponiveis': categorias_disponiveis,
         'total_perguntas_geral': total_perguntas_geral,
@@ -343,7 +347,8 @@ def modo_competitivo(request):
         'tempo_limite': TEMPO_LIMITE_PERGUNTA_1V1,
         'partida_ativa': partida_ativa,
         'vitorias_total': vitorias_total,
-        'historico': historico,
+        'historico': page_obj,
+        'page_obj': page_obj,
     }
     return render(request, 'uniquiz/modo-competitivo.html', context)
 

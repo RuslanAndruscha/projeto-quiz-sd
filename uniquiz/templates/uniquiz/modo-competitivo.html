@@ -560,6 +560,16 @@
             text-decoration: underline;
         }
 
+        /* Paginação */
+        .pagination-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
         .empty-note {
             color: var(--text-muted);
             font-size: 0.93rem;
@@ -785,6 +795,26 @@
                         </li>
                     {% endfor %}
                 </ul>
+
+                {% if page_obj and page_obj.paginator.num_pages > 1 %}
+                    <nav class="pagination-nav" aria-label="Paginação do histórico de duelos">
+                        {% if page_obj.has_previous %}
+                            <a href="?page={{ page_obj.previous_page_number }}" class="btn-back-nav">&larr; Anterior</a>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                                <span class="wins-badge">{{ num }}</span>
+                            {% else %}
+                                <a href="?page={{ num }}" class="btn-back-nav">{{ num }}</a>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}" class="btn-back-nav">Próxima &rarr;</a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
             {% else %}
                 <p class="empty-note">Você ainda não disputou nenhuma partida 1 vs 1. Busque uma partida ou desafie um colega acima!</p>
             {% endif %}

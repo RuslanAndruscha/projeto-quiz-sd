@@ -17,6 +17,7 @@ from django.views.decorators.http import require_POST
 
 from .engajamento import escolher_candidato_priorizado
 from .models import Alternativa, Categoria, Pergunta, RespostaLog, SessaoIndividual, Usuario
+from django.core.paginator import Paginator
 
 CATEGORIAS_PADRAO = [
     'Algoritmos',
@@ -708,12 +709,17 @@ def encerrar_individual(request, sessao_id):
 
 @credencial_requerida(2)
 def telaProfessor(request):
-    perguntas = (
+    perguntas_qs = (
         Pergunta.objects.filter(autor=request.user)
         .select_related('categoria', 'autor')
         .prefetch_related('alternativa_set')
         .order_by('-id')
     )
+
+    paginator = Paginator(perguntas_qs, 6)  # 6 perguntas por página
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
     categorias_professor = list(
         Categoria.objects.filter(pergunta__autor=request.user).distinct().order_by('nome')
     )
@@ -721,12 +727,13 @@ def telaProfessor(request):
     categorias_opcoes = sorted(set(CATEGORIAS_PADRAO + nomes_db))
 
     context = {
-        'perguntas': perguntas,
+        'perguntas': page_obj,
+        'page_obj': page_obj,
+        'total_perguntas_autor': paginator.count,
         'categorias': categorias_professor,
         'categorias_opcoes': categorias_opcoes,
     }
     return render(request, 'uniquiz/tela-professor.html', context)
-
 
 @require_POST
 @credencial_requerida(2)
