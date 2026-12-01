@@ -19,14 +19,46 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
+def _csv_env(nome_var, padrao):
+    bruto = os.environ.get(nome_var, '')
+    itens = [item.strip() for item in bruto.split(',') if item.strip()]
+    return itens if itens else padrao
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-l-vj71nojyiq+138rl*+feb(e8ck^#4tpwyguo3=_bguyx4s!y'
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-l-vj71nojyiq+138rl*+feb(e8ck^#4tpwyguo3=_bguyx4s!y',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() == 'true'
 
-ALLOWED_HOSTS = ['192.168.100.120', 'localhost', '127.0.0.1','192.168.100.10']
+ALLOWED_HOSTS = _csv_env(
+    'DJANGO_ALLOWED_HOSTS',
+    [
+        'uniquiz.com.br',
+        'www.uniquiz.com.br',
+        '192.168.100.120',
+        'localhost',
+        '127.0.0.1',
+        '192.168.100.10',
+    ],
+)
 
+CSRF_TRUSTED_ORIGINS = _csv_env(
+    'DJANGO_CSRF_TRUSTED_ORIGINS',
+    [
+        'https://uniquiz.com.br',
+        'https://www.uniquiz.com.br',
+        'http://localhost',
+        'http://127.0.0.1',
+    ],
+)
+
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SECURE_SSL_REDIRECT', 'True').lower() == 'true'
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 # Application definition
 
@@ -48,6 +80,8 @@ INSTALLED_APPS = [
     'django.contrib.humanize',
     'ofensiva',
 ]
+
+SITE_ID = int(os.environ.get('DJANGO_SITE_ID', '1'))
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -151,6 +185,7 @@ LOGIN_URL = 'uniquiz:login'
 # https://docs.djangoproject.com/en/3.2/howto/static-files/
 
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Configuração ASGI / WebSockets (Modo Competitivo 1v1)
 ASGI_APPLICATION = 'quiz.asgi.application'
