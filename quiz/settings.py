@@ -9,6 +9,7 @@ https://docs.djangoproject.com/en/3.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/3.2/ref/settings/
 """
+import importlib.util
 import os
 from pathlib import Path
 
@@ -16,49 +17,72 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+def _read_secret(file_env_var, fallback_env_var=None, default=''):
+    """Lê segredos montados em /run/secrets no Docker com fallback para variáveis de ambiente."""
+    secret_path = os.environ.get(file_env_var)
+    if secret_path and os.path.isfile(secret_path):
+        with open(secret_path, 'r', encoding='utf-8') as secret_file:
+            return secret_file.read().strip()
+    if fallback_env_var:
+        return os.environ.get(fallback_env_var, default)
+    return default
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
-def _csv_env(nome_var, padrao):
-    bruto = os.environ.get(nome_var, '')
-    itens = [item.strip() for item in bruto.split(',') if item.strip()]
-    return itens if itens else padrao
+IS_PRODUCTION = os.environ.get('IS_PRODUCTION', '0') == '1'
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
+SECRET_KEY = _read_secret(
+    'SECRET_KEY_FILE',
     'DJANGO_SECRET_KEY',
     'django-insecure-l-vj71nojyiq+138rl*+feb(e8ck^#4tpwyguo3=_bguyx4s!y',
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() == 'true'
+DEBUG = os.environ.get('DEBUG', '1') == '1' and not IS_PRODUCTION
 
-ALLOWED_HOSTS = _csv_env(
-    'DJANGO_ALLOWED_HOSTS',
-    [
-        'uniquiz.com.br',
-        'www.uniquiz.com.br',
-        '192.168.100.120',
-        'localhost',
-        '127.0.0.1',
-        '192.168.100.10',
-    ],
-)
+DOMAIN_NAME = os.environ.get('DOMAIN_NAME', 'uniquiz.local')
 
-CSRF_TRUSTED_ORIGINS = _csv_env(
-    'DJANGO_CSRF_TRUSTED_ORIGINS',
-    [
-        'https://uniquiz.com.br',
-        'https://www.uniquiz.com.br',
-        'http://localhost',
-        'http://127.0.0.1',
-    ],
-)
+ALLOWED_HOSTS = [
+    '192.168.100.120',
+    'localhost',
+    '127.0.0.1',
+    '192.168.100.10',
+    'web',
+    DOMAIN_NAME,
+    f'www.{DOMAIN_NAME}',
+    'uniquiz.local',
+    'www.uniquiz.local',
+    'uniquiz.com.br',
+    'www.uniquiz.com.br',
+]
 
-if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-    SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SECURE_SSL_REDIRECT', 'True').lower() == 'true'
+extra_hosts = os.environ.get('EXTRA_ALLOWED_HOSTS', '')
+if extra_hosts:
+    ALLOWED_HOSTS.extend([h.strip() for h in extra_hosts.split(',') if h.strip()])
+
+CSRF_TRUSTED_ORIGINS = [
+    f'https://{DOMAIN_NAME}',
+    f'https://www.{DOMAIN_NAME}',
+    'https://uniquiz.local',
+    'https://www.uniquiz.local',
+    'https://uniquiz.com.br',
+    'https://www.uniquiz.com.br',
+    'http://localhost',
+    'http://127.0.0.1',
+]
+
+# Configurações para rodar atrás do proxy reverso Nginx com HTTPS
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+USE_X_FORWARDED_HOST = True
+
+if IS_PRODUCTION:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
+
 
 # Application definition
 
@@ -81,7 +105,7 @@ INSTALLED_APPS = [
     'ofensiva',
 ]
 
-SITE_ID = int(os.environ.get('DJANGO_SITE_ID', '1'))
+SITE_ID = 1
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -93,6 +117,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',
 ]
+
+# Ativa o WhiteNoise automaticamente no Docker para servir estáticos em produção
+if importlib.util.find_spec('whitenoise') is not None:
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
@@ -136,12 +164,24 @@ WSGI_APPLICATION = 'quiz.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if os.environ.get('PG_APP_USER'):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ.get('PG_DB_NAME', 'uniquiz'),
+            'USER': os.environ.get('PG_APP_USER'),
+            'PASSWORD': _read_secret('PG_APP_PASSWORD_FILE', 'PG_APP_PASSWORD', ''),
+            'HOST': os.environ.get('PG_HOST', 'uniquiz_db'),
+            'PORT': os.environ.get('PG_PORT', '5432'),
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # Password validation
@@ -199,15 +239,30 @@ CHANNEL_LAYERS = {
 LOGIN_REDIRECT_URL = '/'
 
 # Sem configuração de SMTP, os e-mails continuam aparecendo no terminal.
-EMAIL_BACKEND = os.environ.get(
-    'UNIQUIZ_EMAIL_BACKEND',
-    'django.core.mail.backends.console.EmailBackend',
-)
-
 EMAIL_HOST = os.environ.get('UNIQUIZ_EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.environ.get('UNIQUIZ_EMAIL_PORT', '587'))
 EMAIL_USE_TLS = os.environ.get('UNIQUIZ_EMAIL_USE_TLS', 'True').lower() == 'true'
-EMAIL_HOST_USER = os.environ.get('UNIQUIZ_EMAIL_USER', '')
-EMAIL_HOST_PASSWORD = os.environ.get('UNIQUIZ_EMAIL_PASSWORD', '')
-DEFAULT_FROM_EMAIL = os.environ.get('UNIQUIZ_DEFAULT_FROM_EMAIL', EMAIL_HOST_USER or 'UniQuiz <noreply@localhost>',)
+EMAIL_HOST_USER = os.environ.get(
+    'EMAIL_HOST_USER',
+    os.environ.get('UNIQUIZ_EMAIL_USER', ''),
+)
+EMAIL_HOST_PASSWORD = _read_secret(
+    'EMAIL_HOST_PASSWORD_FILE',
+    'UNIQUIZ_EMAIL_PASSWORD',
+    '',
+)
+DEFAULT_FROM_EMAIL = os.environ.get(
+    'DEFAULT_FROM_EMAIL',
+    os.environ.get(
+        'UNIQUIZ_DEFAULT_FROM_EMAIL',
+        EMAIL_HOST_USER or 'UniQuiz <noreply@localhost>',
+    ),
+)
 EMAIL_TIMEOUT = 10
+
+_default_email_backend = (
+    'django.core.mail.backends.smtp.EmailBackend'
+    if (IS_PRODUCTION and EMAIL_HOST_USER and EMAIL_HOST_PASSWORD)
+    else 'django.core.mail.backends.console.EmailBackend'
+)
+EMAIL_BACKEND = os.environ.get('UNIQUIZ_EMAIL_BACKEND', _default_email_backend)
