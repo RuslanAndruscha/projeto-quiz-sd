@@ -1,3 +1,5 @@
 projetosd-key*
 .DS_Store
 .gitignore
+.data
+.data/
