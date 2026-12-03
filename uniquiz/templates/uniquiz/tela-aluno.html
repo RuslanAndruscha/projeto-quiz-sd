@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Área do Aluno - UniQuiz</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* Variáveis de Cores da Identidade Visual */
+        /* Variáveis de Cores e Dimensões da Identidade Visual */
         :root {
             --red: #ff595e;
             --yellow: #ffca3a;
@@ -23,79 +23,321 @@
             --text-muted: #555a6e;
             --border-soft: #e6e8f0;
             --white: #ffffff;
+
+            --header-height: 4.5rem;
+            --target-size: 40px;
+            --page-gutter: clamp(1rem, 4vw, 2.5rem);
+        }
+
+        @media (pointer: coarse) {
+            :root {
+                --target-size: 44px;
+            }
         }
 
         /* Reset Global */
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-padding-block-start: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 1rem);
         }
 
         body {
+            font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, rgba(25, 130, 196, 0.08) 0%, rgba(138, 201, 38, 0.08) 100%);
             background-color: var(--bg-light);
             color: var(--text-dark);
             line-height: 1.6;
-            min-height: 100dvh;
+            overflow-wrap: break-word;
+            min-block-size: 100dvh;
             display: flex;
             flex-direction: column;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-wrap: balance;
+        }
+
+        p,
+        li {
+            text-wrap: pretty;
+        }
+
+        /* Acessibilidade: Foco Visível */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--purple);
+            outline-offset: 3px;
         }
 
         /* Cabeçalho de Navegação */
         .site-header {
             position: sticky;
-            top: 0;
-            width: 100%;
+            inset-block-start: 0;
+            inline-size: 100%;
             background-color: var(--white);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            padding-block-start: env(safe-area-inset-top, 0px);
             z-index: 100;
         }
 
-        .site-nav {
+        .site-header.is-measuring *,
+        .site-header.is-measuring *::before,
+        .site-header.is-measuring *::after {
+            transition: none !important;
+        }
+
+        .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0.9rem 5%;
+            gap: 0.75rem;
+            max-inline-size: 1200px;
+            min-block-size: var(--header-height);
+            margin-inline: auto;
+            padding-block: 0.7rem;
+            padding-inline-start: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+            padding-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
+        }
+
+        .header-inner > * {
+            flex-shrink: 0;
+            white-space: nowrap;
         }
 
         .logo {
-            font-size: 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            min-block-size: var(--target-size);
+            font-size: clamp(1.4rem, 1.4vw + 1.05rem, 1.8rem);
             font-weight: 700;
             color: var(--purple);
             text-decoration: none;
-            flex-shrink: 0;
+            line-height: 1.2;
+            border-radius: 8px;
         }
 
         .logo span {
             color: var(--red);
         }
 
-        .user-bar {
+        .header-controls {
             display: flex;
             align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: flex-end;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .header-controls > * {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .points-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            min-block-size: 36px;
+            background-color: rgba(255, 202, 58, 0.22);
+            color: var(--text-dark);
+            border: 1px solid rgba(255, 202, 58, 0.75);
+            padding-block: 0.35rem;
+            padding-inline: 0.85rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .points-badge svg {
+            inline-size: 16px;
+            block-size: 16px;
+            color: #c78d00;
+            flex-shrink: 0;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Botão Menu Hambúrguer (Tablet e Mobile) */
+        .menu-button {
+            anchor-name: --menu-button;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-inline-size: 44px;
+            min-block-size: 44px;
+            padding-block: 0.5rem;
+            padding-inline: 0.85rem;
+            background-color: var(--bg-light);
+            color: var(--purple);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 14px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.15s ease;
+        }
+
+        @media (hover: hover) {
+            .menu-button:hover {
+                background-color: rgba(106, 76, 147, 0.08);
+                border-color: var(--purple);
+            }
+        }
+
+        .menu-button:active {
+            transform: scale(0.97);
+        }
+
+        .menu-button[aria-expanded="true"] {
+            background-color: var(--purple);
+            color: var(--white);
+            border-color: var(--purple);
+            box-shadow: 0 6px 16px rgba(106, 76, 147, 0.25);
+        }
+
+        .menu-icon {
+            inline-size: 22px;
+            block-size: 22px;
+            flex: none;
+            display: block;
+        }
+
+        .menu-icon line {
+            stroke: currentColor;
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            transform-box: view-box;
+            transform-origin: 12px 12px;
+            transition: transform 0.25s ease, opacity 0.2s ease;
+        }
+
+        .menu-button[aria-expanded="true"] .menu-icon .line-top {
+            transform: rotate(45deg) translateY(6px);
+        }
+
+        .menu-button[aria-expanded="true"] .menu-icon .line-mid {
+            opacity: 0;
+        }
+
+        .menu-button[aria-expanded="true"] .menu-icon .line-bot {
+            transform: rotate(-45deg) translateY(-6px);
+        }
+
+        /* Fallback para navegadores sem suporte nativo a :popover-open */
+        @supports not selector(:popover-open) {
+            [popover]:not(.\:popover-open) {
+                display: none;
+            }
+        }
+
+        /* Menu do Aluno (Layout Recolhido / Popover para Tablet e Mobile) */
+        .student-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .student-menu[popover] {
+            position: fixed;
+            inset: auto;
+            /* Fallback para navegadores sem CSS Anchor Positioning */
+            inset-block-start: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+            inset-block-start: anchor(--menu-button bottom);
+            inset-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
+            inline-size: min(88dvw, 21rem);
+            max-inline-size: calc(100dvw - 2rem);
+            block-size: fit-content;
+            max-block-size: calc(100dvh - 6rem);
+            margin-block-start: 0.65rem;
+            padding: 0.95rem;
+            overflow: auto;
+            background-color: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            box-shadow: 0 18px 40px rgba(45, 49, 66, 0.16);
+            color: var(--text-dark);
+            white-space: normal;
+            opacity: 0;
+            translate: 0 -10px;
+            transition:
+                opacity 0.22s ease,
+                translate 0.22s ease,
+                display 0.22s,
+                overlay 0.22s;
+            transition-behavior: allow-discrete;
+        }
+
+        .student-menu[popover]:is(:popover-open, .\:popover-open) {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            opacity: 1;
+            translate: 0 0;
+        }
+
+        @starting-style {
+            .student-menu[popover]:is(:popover-open, .\:popover-open) {
+                opacity: 0;
+                translate: 0 -10px;
+            }
+        }
+
+        .student-menu[popover]::backdrop {
+            background-color: rgba(45, 49, 66, 0.32);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            transition:
+                opacity 0.22s ease,
+                display 0.22s,
+                overlay 0.22s;
+            transition-behavior: allow-discrete;
+        }
+
+        .student-menu[popover]:is(:popover-open, .\:popover-open)::backdrop {
+            opacity: 1;
+        }
+
+        @starting-style {
+            .student-menu[popover]:is(:popover-open, .\:popover-open)::backdrop {
+                opacity: 0;
+            }
+        }
+
+        .student-menu li {
+            inline-size: 100%;
         }
 
         .student-pill {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.7rem;
             background-color: var(--bg-light);
             border: 1px solid var(--border-soft);
-            padding: 0.35rem 0.9rem 0.35rem 0.45rem;
-            border-radius: 30px;
+            padding: 0.6rem 0.9rem;
+            border-radius: 14px;
+            inline-size: 100%;
         }
 
         .student-avatar {
-            width: 34px;
-            height: 34px;
+            inline-size: 36px;
+            block-size: 36px;
             border-radius: 50%;
             background-color: var(--purple);
             color: var(--white);
@@ -111,85 +353,185 @@
         .student-info {
             display: flex;
             flex-direction: column;
-            line-height: 1.2;
+            min-inline-size: 0;
+            line-height: 1.25;
         }
 
         .student-name {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: var(--text-dark);
+            white-space: normal;
+            overflow-wrap: break-word;
         }
 
         .student-role {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
         }
 
-        .points-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            background-color: rgba(255, 202, 58, 0.22);
-            color: var(--text-dark);
-            border: 1px solid rgba(255, 202, 58, 0.7);
-            padding: 0.4rem 0.9rem;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        .points-badge svg {
-            width: 16px;
-            height: 16px;
-            color: #d99b00;
-            flex-shrink: 0;
+        .menu-action-start {
+            margin-block-start: 0.2rem;
+            padding-block-start: 0.7rem;
+            border-block-start: 1px solid var(--border-soft);
         }
 
         .logout-form {
-            display: inline-flex;
+            display: block;
+            inline-size: 100%;
         }
 
-        .btn-ranking {
+        .btn-ranking,
+        .btn-logout {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 40px;
-            padding: 0.45rem 1.2rem;
+            inline-size: 100%;
+            min-block-size: 46px;
+            padding-block: 0.55rem;
+            padding-inline: 1.2rem;
             border-radius: 25px;
-            background-color: rgba(106, 76, 147, 0.12);
-            color: var(--purple);
             text-decoration: none;
             font: inherit;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 600;
-            border: 2px solid transparent;
-            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+            cursor: pointer;
+            transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
         }
 
-        .btn-ranking:hover {
-            background-color: var(--purple);
-            color: var(--white);
-            transform: translateY(-2px);
+        .btn-ranking {
+            background-color: rgba(106, 76, 147, 0.12);
+            color: var(--purple);
+            border: 1.5px solid rgba(106, 76, 147, 0.24);
+        }
+
+        .btn-logout {
+            background-color: rgba(255, 89, 94, 0.12);
+            color: #c92a2f;
+            border: 1.5px solid rgba(255, 89, 94, 0.28);
+        }
+
+        @media (hover: hover) {
+            .btn-ranking:hover {
+                background-color: var(--purple);
+                color: var(--white);
+                border-color: var(--purple);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 14px rgba(106, 76, 147, 0.25);
+            }
+
+            .btn-logout:hover {
+                background-color: var(--red);
+                color: var(--white);
+                border-color: var(--red);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 14px rgba(255, 89, 94, 0.25);
+            }
+        }
+
+        .btn-ranking:active,
+        .btn-logout:active {
+            transform: scale(0.98);
+        }
+
+        /* Layout Amplo (Desktop): Navegação Inline */
+        .site-header.is-wide .menu-button {
+            display: none;
+        }
+
+        .site-header.is-wide .header-controls {
+            gap: 0.85rem;
+        }
+
+        .site-header.is-wide .student-menu {
+            position: static;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.8rem;
+            inline-size: auto;
+            max-inline-size: none;
+            block-size: auto;
+            max-block-size: none;
+            overflow: visible;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            opacity: 1;
+            translate: none;
+            transition: none;
+        }
+
+        .site-header.is-wide .student-menu::backdrop {
+            display: none;
+        }
+
+        .site-header.is-wide .student-menu li {
+            inline-size: auto;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .site-header.is-wide .student-pill {
+            display: inline-flex;
+            inline-size: auto;
+            padding: 0.35rem 0.9rem 0.35rem 0.45rem;
+            border-radius: 30px;
+        }
+
+        .site-header.is-wide .student-avatar {
+            inline-size: 34px;
+            block-size: 34px;
+        }
+
+        .site-header.is-wide .student-name {
+            white-space: nowrap;
+        }
+
+        .site-header.is-wide .menu-action-start {
+            margin-block-start: 0;
+            padding-block-start: 0;
+            border-block-start: 0;
+        }
+
+        .site-header.is-wide .logout-form {
+            display: inline-flex;
+            inline-size: auto;
+        }
+
+        .site-header.is-wide .btn-ranking,
+        .site-header.is-wide .btn-logout {
+            inline-size: auto;
+            min-block-size: var(--target-size);
+            padding-block: 0.45rem;
+            padding-inline: 1.15rem;
+            font-size: 0.9rem;
         }
 
         /* Conteúdo Principal */
         main {
             flex: 1;
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 3rem 5% 4rem;
+            inline-size: 100%;
+            max-inline-size: 1120px;
+            margin-inline: auto;
+            padding-block: clamp(1.5rem, 3vw + 0.75rem, 3rem) clamp(2.5rem, 4vw + 1rem, 4rem);
+            padding-inline-start: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+            padding-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 2.5rem;
+            gap: clamp(1.5rem, 2.5vw + 0.75rem, 2.5rem);
         }
 
         /* Boas-vindas e Resumo do Aluno */
         .welcome-section {
             text-align: center;
-            max-width: 760px;
-            margin: 0 auto;
+            max-inline-size: 760px;
+            inline-size: 100%;
+            margin-inline: auto;
         }
 
         .welcome-tag {
@@ -197,17 +539,17 @@
             background-color: rgba(106, 76, 147, 0.1);
             color: var(--purple);
             font-weight: 600;
-            font-size: 0.85rem;
-            padding: 0.35rem 1rem;
+            font-size: 0.84rem;
+            padding: 0.32rem 0.95rem;
             border-radius: 25px;
-            margin-bottom: 1rem;
+            margin-block-end: 0.85rem;
         }
 
         .welcome-section h1 {
-            font-size: clamp(1.9rem, 4vw, 2.75rem);
+            font-size: clamp(1.55rem, 2.5vw + 1rem, 2.65rem);
             color: var(--text-dark);
-            line-height: 1.2;
-            margin-bottom: 0.85rem;
+            line-height: 1.22;
+            margin-block-end: 0.75rem;
         }
 
         .welcome-section h1 span {
@@ -216,14 +558,14 @@
 
         .welcome-section p {
             color: var(--text-muted);
-            font-size: 1.05rem;
+            font-size: clamp(0.94rem, 0.5vw + 0.84rem, 1.05rem);
         }
 
         /* Mensagens do Django */
         .messages {
-            max-width: 720px;
-            width: 100%;
-            margin: 0 auto;
+            max-inline-size: 720px;
+            inline-size: 100%;
+            margin-inline: auto;
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
@@ -232,7 +574,7 @@
         .alert {
             padding: 0.85rem 1.2rem;
             border-radius: 12px;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 600;
             text-align: center;
             background-color: rgba(25, 130, 196, 0.12);
@@ -241,7 +583,7 @@
 
         .alert-error {
             background-color: rgba(255, 89, 94, 0.12);
-            color: var(--red);
+            color: #c92a2f;
         }
 
         .alert-success {
@@ -249,38 +591,43 @@
             color: #4f7b0d;
         }
 
-        /* Faixa de Informações Rápidas do Aluno */
+        /* Faixa de Informações Rápidas do Aluno (Adaptável por Container) */
+        .stats-section {
+            container: stats / inline-size;
+            max-inline-size: 860px;
+            inline-size: 100%;
+            margin-inline: auto;
+        }
+
         .stats-bar {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-            max-width: 820px;
-            width: 100%;
-            margin: 0 auto;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
         }
 
         .stat-item {
             background-color: var(--white);
             border-radius: 15px;
-            padding: 1.1rem 1.25rem;
+            padding: 0.95rem 1.1rem;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
             display: flex;
             align-items: center;
-            gap: 0.9rem;
-            border-left: 4px solid var(--purple);
+            gap: 0.85rem;
+            border-inline-start: 4px solid var(--purple);
+            min-inline-size: 0;
         }
 
         .stat-item.stat-points {
-            border-left-color: var(--yellow);
+            border-inline-start-color: var(--yellow);
         }
 
         .stat-item.stat-status {
-            border-left-color: var(--green);
+            border-inline-start-color: var(--green);
         }
 
         .stat-icon {
-            width: 42px;
-            height: 42px;
+            inline-size: 40px;
+            block-size: 40px;
             border-radius: 12px;
             display: inline-flex;
             align-items: center;
@@ -292,112 +639,196 @@
 
         .stat-points .stat-icon {
             background-color: rgba(255, 202, 58, 0.2);
-            color: #c78d00;
+            color: #b88000;
         }
 
         .stat-status .stat-icon {
             background-color: rgba(138, 201, 38, 0.18);
-            color: #5b8b11;
+            color: #4f7b0d;
         }
 
         .stat-icon svg {
-            width: 22px;
-            height: 22px;
+            inline-size: 20px;
+            block-size: 20px;
+        }
+
+        .stat-body {
+            min-inline-size: 0;
+            flex: 1;
         }
 
         .stat-label {
             display: block;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
             font-weight: 400;
+            line-height: 1.3;
         }
 
         .stat-value {
             display: block;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             font-weight: 700;
             color: var(--text-dark);
+            line-height: 1.35;
+            overflow-wrap: break-word;
+        }
+
+        /* Tablet pequeno / Celular em paisagem: Curso em destaque + 2 colunas abaixo */
+        @container stats (min-width: 460px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
+
+            .stat-item:first-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* Tablet (iPad retrato 768px+) e Desktop: 3 colunas equilibradas */
+        @container stats (min-width: 660px) {
+            .stats-bar {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1rem;
+            }
+
+            .stat-item {
+                padding: 1.1rem 1.2rem;
+            }
+
+            .stat-item:first-child {
+                grid-column: auto;
+            }
+
+            .stat-icon {
+                inline-size: 42px;
+                block-size: 42px;
+            }
+
+            .stat-icon svg {
+                inline-size: 22px;
+                block-size: 22px;
+            }
+
+            .stat-label {
+                font-size: 0.78rem;
+            }
+
+            .stat-value {
+                font-size: 0.98rem;
+            }
         }
 
         /* Seção de Seleção de Modos */
         .modes-section {
+            container: modes / inline-size;
             display: flex;
             flex-direction: column;
-            gap: 1.75rem;
+            gap: clamp(1.25rem, 2vw + 0.5rem, 1.75rem);
         }
 
         .section-heading {
             text-align: center;
-            font-size: 1.5rem;
+            font-size: clamp(1.25rem, 1.2vw + 0.95rem, 1.55rem);
             color: var(--purple);
             position: relative;
-            padding-bottom: 0.75rem;
+            padding-block-end: 0.7rem;
         }
 
         .section-heading::after {
             content: '';
-            width: 60px;
-            height: 4px;
+            inline-size: 60px;
+            block-size: 4px;
             background-color: var(--yellow);
             position: absolute;
-            bottom: 0;
-            left: 50%;
+            inset-block-end: 0;
+            inset-inline-start: 50%;
             transform: translateX(-50%);
             border-radius: 2px;
         }
 
         .modes-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 2rem;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
             align-items: stretch;
+        }
+
+        /* Em tablets (iPad retrato 768px+) e desktops, exibe os 2 modos lado a lado */
+        @container modes (min-width: 640px) {
+            .modes-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: clamp(1.25rem, 2.5vw, 2rem);
+            }
         }
 
         /* Cards de Modo de Jogo */
         .mode-card {
-            container-type: inline-size;
+            container: mode-card / inline-size;
             background-color: var(--white);
             border-radius: 20px;
-            padding: 2.25rem;
+            padding: 1.5rem;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
             border: 2px solid transparent;
-            border-top: 6px solid var(--blue);
+            border-block-start: 6px solid var(--blue);
             display: grid;
-            grid-template-rows: auto auto 1fr auto;
-            gap: 1.25rem;
+            grid-template-rows: auto 1fr auto;
+            gap: 1.15rem;
+            min-inline-size: 0;
             transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
         .mode-card--individual {
-            border-top-color: var(--blue);
+            border-block-start-color: var(--blue);
         }
 
-        .mode-card--individual:hover,
         .mode-card--individual:focus-within {
-            transform: translateY(-6px);
             border-color: var(--blue);
             box-shadow: 0 16px 36px rgba(25, 130, 196, 0.16);
         }
 
         .mode-card--duel {
-            border-top-color: var(--red);
+            border-block-start-color: var(--red);
         }
 
-        .mode-card--duel:hover,
         .mode-card--duel:focus-within {
-            transform: translateY(-6px);
             border-color: var(--red);
             box-shadow: 0 16px 36px rgba(255, 89, 94, 0.18);
         }
 
+        @media (hover: hover) {
+            .mode-card--individual:hover {
+                transform: translateY(-6px);
+                border-color: var(--blue);
+                box-shadow: 0 16px 36px rgba(25, 130, 196, 0.16);
+            }
+
+            .mode-card--duel:hover {
+                transform: translateY(-6px);
+                border-color: var(--red);
+                box-shadow: 0 16px 36px rgba(255, 89, 94, 0.18);
+            }
+        }
+
+        /* Topo do Card: Compacto em mobile/tablet e empilhado em cards amplos */
+        .mode-top {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.9rem;
+            min-inline-size: 0;
+        }
+
         /* Ícone / Mídia do Card */
         .mode-media {
-            width: 68px;
-            height: 68px;
-            border-radius: 18px;
+            inline-size: 52px;
+            block-size: 52px;
+            border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .mode-card--individual .mode-media {
@@ -411,8 +842,8 @@
         }
 
         .mode-media svg {
-            width: 34px;
-            height: 34px;
+            inline-size: 26px;
+            block-size: 26px;
         }
 
         /* Cabeçalho do Card */
@@ -420,17 +851,18 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 0.5rem;
+            gap: 0.35rem;
+            min-inline-size: 0;
         }
 
         .mode-badge {
             display: inline-flex;
             align-items: center;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            padding: 0.25rem 0.75rem;
+            padding: 0.22rem 0.7rem;
             border-radius: 20px;
         }
 
@@ -445,7 +877,7 @@
         }
 
         .mode-header h3 {
-            font-size: 1.65rem;
+            font-size: 1.32rem;
             color: var(--text-dark);
             line-height: 1.25;
         }
@@ -454,33 +886,34 @@
         .mode-content {
             display: flex;
             flex-direction: column;
-            gap: 1.1rem;
+            gap: 1rem;
+            min-inline-size: 0;
         }
 
         .mode-content p {
             color: var(--text-muted);
-            font-size: 0.98rem;
+            font-size: 0.94rem;
         }
 
         .mode-features {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.6rem;
+            gap: 0.55rem;
         }
 
         .mode-features li {
             display: flex;
             align-items: flex-start;
-            gap: 0.6rem;
-            font-size: 0.92rem;
+            gap: 0.55rem;
+            font-size: 0.89rem;
             color: var(--text-dark);
         }
 
         .mode-features svg {
-            width: 18px;
-            height: 18px;
-            margin-top: 3px;
+            inline-size: 18px;
+            block-size: 18px;
+            margin-block-start: 3px;
             flex-shrink: 0;
         }
 
@@ -494,35 +927,34 @@
 
         /* Rodapé / Ação do Card */
         .mode-footer {
-            padding-top: 0.5rem;
+            padding-block-start: 0.35rem;
         }
 
         .btn-mode {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.6rem;
-            width: 100%;
-            min-height: 52px;
-            padding: 0.95rem 1.5rem;
+            gap: 0.55rem;
+            inline-size: 100%;
+            min-block-size: 52px;
+            padding-block: 0.9rem;
+            padding-inline: 1.25rem;
             border-radius: 12px;
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             font-weight: 700;
             text-decoration: none;
+            text-align: center;
             color: var(--white);
             border: none;
             cursor: pointer;
-            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
         }
 
         .btn-mode svg {
-            width: 20px;
-            height: 20px;
+            inline-size: 20px;
+            block-size: 20px;
+            flex-shrink: 0;
             transition: transform 0.25s ease;
-        }
-
-        .btn-mode:hover svg {
-            transform: translateX(4px);
         }
 
         .btn-mode--individual {
@@ -530,28 +962,108 @@
             box-shadow: 0 6px 18px rgba(25, 130, 196, 0.3);
         }
 
-        .btn-mode--individual:hover {
-            background-color: var(--purple);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(106, 76, 147, 0.35);
-        }
-
         .btn-mode--duel {
             background-color: var(--red);
             box-shadow: 0 6px 18px rgba(255, 89, 94, 0.32);
         }
 
-        .btn-mode--duel:hover {
-            background-color: var(--yellow);
-            color: var(--text-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(255, 202, 58, 0.45);
+        @media (hover: hover) {
+            .btn-mode:hover svg {
+                transform: translateX(4px);
+            }
+
+            .btn-mode--individual:hover {
+                background-color: var(--purple);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 22px rgba(106, 76, 147, 0.35);
+            }
+
+            .btn-mode--duel:hover {
+                background-color: var(--yellow);
+                color: var(--text-dark);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 22px rgba(255, 202, 58, 0.45);
+            }
         }
 
-        /* Adaptação interna do card conforme espaço disponível */
-        @container (max-width: 360px) {
+        .btn-mode:active {
+            transform: scale(0.98);
+        }
+
+        /* Container Query: Cards amplos (Desktop e tablets em largura confortável) */
+        @container mode-card (min-width: 420px) {
+            .mode-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.15rem;
+            }
+
+            .mode-media {
+                inline-size: 66px;
+                block-size: 66px;
+                border-radius: 18px;
+            }
+
+            .mode-media svg {
+                inline-size: 32px;
+                block-size: 32px;
+            }
+
+            .mode-header {
+                gap: 0.5rem;
+            }
+
+            .mode-badge {
+                font-size: 0.78rem;
+                padding: 0.25rem 0.75rem;
+            }
+
             .mode-header h3 {
-                font-size: 1.4rem;
+                font-size: 1.6rem;
+            }
+
+            .mode-content {
+                gap: 1.1rem;
+            }
+
+            .mode-content p {
+                font-size: 0.98rem;
+            }
+
+            .mode-features li {
+                font-size: 0.92rem;
+            }
+
+            .btn-mode {
+                font-size: 1.04rem;
+                padding-inline: 1.5rem;
+            }
+        }
+
+        /* Container Query: Telas muito estreitas (ex.: 320px) */
+        @container mode-card (max-width: 310px) {
+            .mode-top {
+                gap: 0.7rem;
+            }
+
+            .mode-media {
+                inline-size: 46px;
+                block-size: 46px;
+                border-radius: 13px;
+            }
+
+            .mode-media svg {
+                inline-size: 23px;
+                block-size: 23px;
+            }
+
+            .mode-header h3 {
+                font-size: 1.18rem;
+            }
+
+            .btn-mode {
+                font-size: 0.92rem;
+                padding-inline: 0.95rem;
             }
         }
 
@@ -559,78 +1071,105 @@
         .site-footer {
             background-color: var(--purple);
             color: var(--white);
-            padding: 1.75rem 5%;
+            padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom, 0px));
+            padding-inline-start: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+            padding-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
             text-align: center;
         }
 
         .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
+            max-inline-size: 1200px;
+            margin-inline: auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.75rem 1.25rem;
             font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.88);
         }
 
         .footer-inner a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            padding-inline: 0.25rem;
             color: var(--yellow);
             text-decoration: none;
             font-weight: 600;
+            border-radius: 6px;
             transition: color 0.25s ease;
         }
 
-        .footer-inner a:hover {
-            color: var(--white);
-        }
-
-        /* Acessibilidade: Foco Visível */
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid var(--purple);
-            outline-offset: 3px;
-        }
-
-        /* Responsividade */
-        @media (max-width: 860px) {
-            .modes-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-bar {
-                grid-template-columns: 1fr;
+        @media (hover: hover) {
+            .footer-inner a:hover {
+                color: var(--white);
             }
         }
 
-        @media (max-width: 600px) {
-            .site-nav {
-                padding: 0.85rem 4%;
-            }
+        .footer-inner a:focus-visible {
+            outline-color: var(--yellow);
+        }
 
-            .logo {
-                font-size: 1.5rem;
-            }
-
-            .student-info {
-                display: none;
-            }
-
-            .student-pill {
-                padding: 0.25rem;
-            }
-
-            main {
-                padding: 2rem 4% 3rem;
-            }
-
+        /* Ajustes de padding dos cards em desktop amplo */
+        @media (min-width: 961px) {
             .mode-card {
-                padding: 1.75rem;
+                padding: 2.15rem;
+                gap: 1.35rem;
+            }
+        }
+
+        /* Ajustes para Tablets e Dispositivos Móveis */
+        @media (max-width: 960px) {
+            main {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .mode-card {
+                padding: 1.3rem;
+                border-radius: 18px;
             }
 
             .footer-inner {
+                flex-direction: column;
                 justify-content: center;
+                gap: 0.35rem;
+                font-size: 0.86rem;
+            }
+        }
+
+        /* Telas muito estreitas (ex.: 320px–400px): compacta cabeçalho preservando acessibilidade */
+        @media (max-width: 400px) {
+            .header-inner {
+                gap: 0.5rem;
+            }
+
+            .header-controls {
+                gap: 0.45rem;
+            }
+
+            .points-badge {
+                padding-block: 0.3rem;
+                padding-inline: 0.65rem;
+                font-size: 0.8rem;
+            }
+
+            .menu-button {
+                padding-inline: 0.65rem;
+            }
+
+            .menu-button-label {
+                position: absolute;
+                inline-size: 1px;
+                block-size: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+                border: 0;
             }
         }
 
@@ -642,6 +1181,33 @@
                 transition-duration: 0.01ms !important;
                 animation-duration: 0.01ms !important;
             }
+
+            .student-menu[popover],
+            .student-menu[popover]:is(:popover-open, .\:popover-open) {
+                translate: none;
+            }
+
+            @starting-style {
+                .student-menu[popover]:is(:popover-open, .\:popover-open) {
+                    translate: none;
+                }
+            }
+        }
+
+        /* Modo de Alto Contraste (Forced Colors) */
+        @media (forced-colors: active) {
+            .site-header,
+            .student-menu[popover],
+            .menu-button,
+            .points-badge,
+            .student-pill,
+            .btn-ranking,
+            .btn-logout,
+            .stat-item,
+            .mode-card,
+            .btn-mode {
+                border: 1px solid CanvasText;
+            }
         }
     </style>
 </head>
@@ -649,10 +1215,10 @@
 
     <!-- Cabeçalho do Aluno -->
     <header class="site-header">
-        <nav class="site-nav" aria-label="Navegação principal do aluno">
+        <div class="header-inner">
             <a href="{% url 'uniquiz:home' %}" class="logo">Uni<span>Quiz</span></a>
 
-            <div class="user-bar">
+            <div class="header-controls">
                 <div class="points-badge" aria-label="Pontuação total">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
@@ -660,34 +1226,60 @@
                     <span>{% if user.is_authenticated %}{{ user.pontuacao_total }}{% else %}0{% endif %} pts</span>
                 </div>
 
-                <div class="student-pill">
-                    <span class="student-avatar" aria-hidden="true">
-                        {% if user.is_authenticated and user.first_name %}
-                            {{ user.first_name|slice:":1" }}
-                        {% elif user.is_authenticated %}
-                            {{ user.username|slice:":1" }}
-                        {% else %}
-                            A
-                        {% endif %}
-                    </span>
-                    <div class="student-info">
-                        <span class="student-name">
-                            {% if user.is_authenticated %}
-                                {{ user.first_name|default:user.username }}{% if user.last_name %} {{ user.last_name }}{% endif %}
-                            {% else %}
-                                Aluno UniQuiz
-                            {% endif %}
-                        </span>
-                        <span class="student-role">Perfil Aluno</span>
-                    </div>
-                </div>
-                <a href="{% url 'uniquiz:ranking-global' %}" class="btn-ranking">Ranking Global</a>
-                <form class="logout-form" action="{% url 'uniquiz:logout' %}" method="POST">
-                    {% csrf_token %}
-                    <button type="submit" class="btn-logout">Sair</button>
-                </form>
+                <nav class="site-nav" aria-label="Navegação principal do aluno">
+                    <button
+                        class="menu-button"
+                        type="button"
+                        popovertarget="student-menu"
+                        popovertargetaction="toggle"
+                        aria-controls="student-menu"
+                        aria-expanded="false"
+                    >
+                        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                            <line class="line-top" x1="4" y1="6" x2="20" y2="6"></line>
+                            <line class="line-mid" x1="4" y1="12" x2="20" y2="12"></line>
+                            <line class="line-bot" x1="4" y1="18" x2="20" y2="18"></line>
+                        </svg>
+                        <span class="menu-button-label">Menu</span>
+                    </button>
+
+                    <ul id="student-menu" class="student-menu" popover="auto">
+                        <li>
+                            <div class="student-pill">
+                                <span class="student-avatar" aria-hidden="true">
+                                    {% if user.is_authenticated and user.first_name %}
+                                        {{ user.first_name|slice:":1" }}
+                                    {% elif user.is_authenticated %}
+                                        {{ user.username|slice:":1" }}
+                                    {% else %}
+                                        A
+                                    {% endif %}
+                                </span>
+                                <div class="student-info">
+                                    <span class="student-name">
+                                        {% if user.is_authenticated %}
+                                            {{ user.first_name|default:user.username }}{% if user.last_name %} {{ user.last_name }}{% endif %}
+                                        {% else %}
+                                            Aluno UniQuiz
+                                        {% endif %}
+                                    </span>
+                                    <span class="student-role">Perfil Aluno</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="menu-action-start">
+                            <a href="{% url 'uniquiz:ranking-global' %}" class="btn-ranking">Ranking Global</a>
+                        </li>
+                        <li>
+                            <form class="logout-form" action="{% url 'uniquiz:logout' %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-logout">Sair</button>
+                            </form>
+                        </li>
+                    </ul>
+                </nav>
             </div>
-        </nav>
+        </div>
     </header>
 
     <!-- Conteúdo Principal -->
@@ -712,47 +1304,49 @@
         {% endif %}
 
         <!-- Resumo Rápido do Perfil -->
-        <section class="stats-bar" aria-label="Resumo do perfil do aluno">
-            <div class="stat-item">
-                <span class="stat-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                    </svg>
-                </span>
-                <div>
-                    <span class="stat-label">Curso</span>
-                    <span class="stat-value">{% if user.is_authenticated %}{{ user.curso }}{% else %}Engenharia de Computação{% endif %}</span>
+        <section class="stats-section" aria-label="Resumo do perfil do aluno">
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </span>
+                    <div class="stat-body">
+                        <span class="stat-label">Curso</span>
+                        <span class="stat-value">{% if user.is_authenticated %}{{ user.curso }}{% else %}Engenharia de Computação{% endif %}</span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="stat-item stat-points">
-                <span class="stat-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
-                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
-                        <path d="M4 22h16"/>
-                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-                    </svg>
-                </span>
-                <div>
-                    <span class="stat-label">Pontuação Acumulada</span>
-                    <span class="stat-value">{% if user.is_authenticated %}{{ user.pontuacao_total }}{% else %}0{% endif %} pontos</span>
+                <div class="stat-item stat-points">
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                            <path d="M4 22h16"/>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                            <path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                        </svg>
+                    </span>
+                    <div class="stat-body">
+                        <span class="stat-label">Pontuação Acumulada</span>
+                        <span class="stat-value">{% if user.is_authenticated %}{{ user.pontuacao_total }}{% else %}0{% endif %} pontos</span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="stat-item stat-status">
-                <span class="stat-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                </span>
-                <div>
-                    <span class="stat-label">Modos Disponíveis</span>
-                    <span class="stat-value">Individual &amp; 1 vs 1</span>
+                <div class="stat-item stat-status">
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </span>
+                    <div class="stat-body">
+                        <span class="stat-label">Modos Disponíveis</span>
+                        <span class="stat-value">Individual &amp; 1 vs 1</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -764,17 +1358,19 @@
             <div class="modes-grid">
                 <!-- Card: Modo Individual -->
                 <article class="mode-card mode-card--individual">
-                    <div class="mode-media" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
-                        </svg>
-                    </div>
+                    <div class="mode-top">
+                        <div class="mode-media" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
 
-                    <header class="mode-header">
-                        <span class="mode-badge">Treino Solo</span>
-                        <h3>Modo Individual</h3>
-                    </header>
+                        <header class="mode-header">
+                            <span class="mode-badge">Treino Solo</span>
+                            <h3>Modo Individual</h3>
+                        </header>
+                    </div>
 
                     <div class="mode-content">
                         <p>Pratique no seu próprio ritmo respondendo perguntas das disciplinas do curso, consolidando o aprendizado e somando pontos no seu perfil.</p>
@@ -813,19 +1409,21 @@
 
                 <!-- Card: Partida 1 vs 1 -->
                 <article class="mode-card mode-card--duel">
-                    <div class="mode-media" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                    </div>
+                    <div class="mode-top">
+                        <div class="mode-media" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
 
-                    <header class="mode-header">
-                        <span class="mode-badge">Competitivo • 1 vs 1</span>
-                        <h3>Partida 1 vs 1</h3>
-                    </header>
+                        <header class="mode-header">
+                            <span class="mode-badge">Competitivo • 1 vs 1</span>
+                            <h3>Partida 1 vs 1</h3>
+                        </header>
+                    </div>
 
                     <div class="mode-content">
                         <p>Desafie outro universitário em uma disputa direta! Combine agilidade e precisão para vencer a partida competitiva e subir no ranking.</p>
@@ -852,7 +1450,6 @@
                     </div>
 
                     <footer class="mode-footer">
-                        <!-- Link desativado temporariamente com '#' até a rota de partida 1 vs 1 ser criada -->
                         <a href="{% url 'uniquiz:modo-competitivo' %}" class="btn-mode btn-mode--duel">
                             <span>Iniciar Partida 1 vs 1</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -873,6 +1470,121 @@
             <a href="{% url 'uniquiz:home' %}">Voltar para a página inicial</a>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+                import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
+            }
+
+            const header = document.querySelector('.site-header');
+            const headerInner = header && header.querySelector('.header-inner');
+            const menuButton = header && header.querySelector('.menu-button');
+            const studentMenu = document.getElementById('student-menu');
+
+            if (!header || !headerInner || !menuButton || !studentMenu) {
+                return;
+            }
+
+            const desktopQuery = window.matchMedia('(min-width: 961px)');
+            let lastHeaderWidth = 0;
+
+            function isMenuOpen() {
+                try {
+                    return studentMenu.matches(':popover-open');
+                } catch (_) {
+                    return studentMenu.classList.contains(':popover-open');
+                }
+            }
+
+            function syncButtonState(isOpen) {
+                menuButton.setAttribute('aria-expanded', String(isOpen));
+            }
+
+            studentMenu.addEventListener('toggle', function (event) {
+                syncButtonState(event.newState === 'open');
+            });
+
+            function updateLayout() {
+                const currentWidth = headerInner.clientWidth;
+                const wasWide = header.classList.contains('is-wide');
+
+                if (!wasWide && currentWidth <= lastHeaderWidth && lastHeaderWidth > 0) {
+                    lastHeaderWidth = currentWidth;
+                    return;
+                }
+                lastHeaderWidth = currentWidth;
+
+                const wasOpen =
+                    !wasWide &&
+                    studentMenu.hasAttribute('popover') &&
+                    isMenuOpen();
+
+                let shouldBeWide = false;
+
+                if (desktopQuery.matches) {
+                    header.classList.add('is-measuring');
+                    header.classList.add('is-wide');
+                    studentMenu.removeAttribute('popover');
+
+                    shouldBeWide = headerInner.scrollWidth <= headerInner.clientWidth;
+
+                    if (!shouldBeWide) {
+                        header.classList.remove('is-wide');
+                        studentMenu.setAttribute('popover', 'auto');
+                    }
+
+                    requestAnimationFrame(function () {
+                        header.classList.remove('is-measuring');
+                    });
+                } else {
+                    header.classList.remove('is-wide');
+                    if (!studentMenu.hasAttribute('popover')) {
+                        studentMenu.setAttribute('popover', 'auto');
+                    }
+                }
+
+                if (!shouldBeWide && wasOpen && !isMenuOpen()) {
+                    try {
+                        studentMenu.showPopover();
+                    } catch (_) {
+                        // Aguarda inicialização do polyfill em navegadores antigos
+                    }
+                }
+
+                if (shouldBeWide) {
+                    syncButtonState(false);
+                }
+            }
+
+            desktopQuery.addEventListener('change', function () {
+                lastHeaderWidth = 0;
+                updateLayout();
+            });
+
+            if (typeof ResizeObserver !== 'undefined') {
+                const resizeObserver = new ResizeObserver(function () {
+                    updateLayout();
+                });
+                resizeObserver.observe(header);
+                resizeObserver.observe(studentMenu);
+            } else {
+                window.addEventListener('resize', function () {
+                    lastHeaderWidth = 0;
+                    updateLayout();
+                });
+            }
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    lastHeaderWidth = 0;
+                    updateLayout();
+                });
+            }
+
+            updateLayout();
+        })();
+    </script>
 
 </body>
 </html>
