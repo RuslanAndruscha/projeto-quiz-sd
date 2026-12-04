@@ -20,3 +20,4 @@ credenciais.txt
 *.pub
 infra/secrets/prod/
 staticfiles/
+infra/secrets/
