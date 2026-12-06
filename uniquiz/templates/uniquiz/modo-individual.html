@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Modo Individual - UniQuiz</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,97 +23,133 @@
             --text-muted: #555a6e;
             --border-soft: #e2e5ef;
             --white: #ffffff;
+
+            --target-size: 24px;
+            --header-offset: 5rem;
         }
 
-        * {
+        @media (pointer: coarse) {
+            :root {
+                --target-size: 44px;
+            }
+        }
+
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-padding-block-start: calc(var(--header-offset) + env(safe-area-inset-top, 0px));
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
+            font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, rgba(25, 130, 196, 0.08) 0%, rgba(138, 201, 38, 0.08) 100%);
             background-color: var(--bg-light);
             color: var(--text-dark);
             line-height: 1.6;
-            min-height: 100dvh;
+            min-block-size: 100dvh;
             display: flex;
             flex-direction: column;
+            overflow-wrap: break-word;
         }
 
-        /* Cabeçalho */
+        h1,
+        h2,
+        h3 {
+            text-wrap: balance;
+        }
+
+        p,
+        li {
+            text-wrap: pretty;
+        }
+
+        :where(a, code) {
+            overflow-wrap: anywhere;
+        }
+
+        :where(button, select, [role="button"], nav a, label:has(input[type="radio"])) {
+            min-block-size: var(--target-size);
+            min-inline-size: var(--target-size);
+        }
+
+        /* Cabeçalho Adaptável */
         .site-header {
             position: sticky;
-            top: 0;
-            width: 100%;
+            inset-block-start: 0;
+            inline-size: 100%;
             background-color: var(--white);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding-block-start: env(safe-area-inset-top, 0px);
             z-index: 100;
         }
 
-        .site-nav {
+        .site-header.is-measuring *,
+        .site-header.is-measuring *::before,
+        .site-header.is-measuring *::after {
+            transition: none !important;
+        }
+
+        .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0.9rem 5%;
+            gap: 0.75rem 1rem;
+            max-inline-size: 1200px;
+            margin-inline: auto;
+            padding-block: 0.75rem;
+            padding-inline: max(1rem, 4vw, env(safe-area-inset-left, 0px)) max(1rem, 4vw, env(safe-area-inset-right, 0px));
         }
 
         .logo {
-            font-size: 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            min-block-size: max(var(--target-size), 40px);
+            font-size: clamp(1.4rem, 1.15rem + 1vw, 1.8rem);
             font-weight: 700;
             color: var(--purple);
             text-decoration: none;
             flex-shrink: 0;
+            white-space: nowrap;
         }
 
         .logo span {
             color: var(--red);
         }
 
-        .user-bar {
+        .header-right {
             display: flex;
             align-items: center;
-            gap: 0.9rem;
-            flex-wrap: wrap;
-            justify-content: flex-end;
+            gap: 0.65rem;
+            flex-shrink: 0;
         }
 
-        .btn-back-nav {
-            display: inline-flex;
+        .site-nav {
+            display: flex;
             align-items: center;
-            gap: 0.4rem;
-            min-height: 40px;
-            padding: 0.4rem 1rem;
-            border-radius: 25px;
-            background-color: var(--bg-light);
-            border: 1px solid var(--border-soft);
-            color: var(--text-dark);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .btn-back-nav:hover {
-            border-color: var(--blue);
-            color: var(--blue);
+            flex-shrink: 0;
         }
 
         .points-badge {
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
+            min-block-size: 38px;
             background-color: rgba(255, 202, 58, 0.22);
             color: var(--text-dark);
             border: 1px solid rgba(255, 202, 58, 0.7);
-            padding: 0.4rem 0.9rem;
+            padding: 0.35rem 0.85rem;
             border-radius: 25px;
             font-size: 0.85rem;
             font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .points-badge svg {
@@ -123,17 +159,128 @@
             flex-shrink: 0;
         }
 
-        .logout-form {
+        .menu-button {
+            anchor-name: --menu-button;
             display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-block-size: max(var(--target-size), 42px);
+            padding: 0.45rem 0.9rem;
+            border-radius: 25px;
+            background-color: var(--bg-light);
+            color: var(--purple);
+            border: 1.5px solid var(--border-soft);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .menu-button svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .menu-button:active {
+            transform: scale(0.97);
+        }
+
+        @media (hover: hover) {
+            .menu-button:hover {
+                background-color: rgba(106, 76, 147, 0.1);
+                border-color: var(--purple);
+            }
+        }
+
+        .user-menu {
+            position: fixed;
+            inset: auto;
+            inset-block-start: calc(4.25rem + env(safe-area-inset-top, 0px));
+            inset-block-start: anchor(--menu-button bottom);
+            inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+            inline-size: min(86dvw, 18rem);
+            max-inline-size: calc(100dvw - 2rem);
+            block-size: fit-content;
+            max-block-size: calc(100dvh - 5.5rem - env(safe-area-inset-top, 0px));
+            margin-block-start: 0.5rem;
+            padding: 1rem;
+            border-radius: 18px;
+            border: 1px solid var(--border-soft);
+            background-color: var(--white);
+            box-shadow: 0 18px 40px rgba(45, 49, 66, 0.16);
+            overflow: auto;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.65rem;
+            opacity: 0;
+            translate: 0 -6px;
+            transition:
+                opacity 0.2s ease,
+                translate 0.2s ease,
+                display 0.2s ease,
+                overlay 0.2s ease;
+            transition-behavior: allow-discrete;
+        }
+
+        .user-menu:is(:popover-open, .\:popover-open) {
+            display: flex;
+            opacity: 1;
+            translate: 0 0;
+        }
+
+        @starting-style {
+            .user-menu:is(:popover-open, .\:popover-open) {
+                opacity: 0;
+                translate: 0 -6px;
+            }
+        }
+
+        .user-menu::backdrop {
+            background-color: rgba(45, 49, 66, 0.16);
+        }
+
+        @supports not selector(:popover-open) {
+            .site-header:not(.is-wide) .user-menu:not(.\:popover-open) {
+                display: none;
+            }
+        }
+
+        .btn-back-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 44px);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-soft);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .logout-form {
+            display: flex;
+            inline-size: 100%;
         }
 
         .btn-logout {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 40px;
-            padding: 0.45rem 1.2rem;
-            border-radius: 25px;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 44px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 12px;
             background-color: rgba(255, 89, 94, 0.1);
             color: var(--red);
             font: inherit;
@@ -141,31 +288,87 @@
             font-weight: 600;
             border: 2px solid transparent;
             cursor: pointer;
-            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
         }
 
-        .btn-logout:hover {
-            background-color: var(--red);
-            color: var(--white);
-            transform: translateY(-2px);
+        .btn-logout:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) {
+            .btn-back-nav:hover {
+                border-color: var(--blue);
+                color: var(--blue);
+            }
+
+            .btn-logout:hover {
+                background-color: var(--red);
+                color: var(--white);
+                transform: translateY(-2px);
+            }
+        }
+
+        .site-header.is-wide .menu-button {
+            display: none;
+        }
+
+        .site-header.is-wide .user-menu {
+            position: static;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.7rem;
+            inline-size: auto;
+            max-inline-size: none;
+            block-size: auto;
+            max-block-size: none;
+            overflow: visible;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            opacity: 1;
+            translate: none;
+        }
+
+        .site-header.is-wide .user-menu::backdrop {
+            display: none;
+        }
+
+        .site-header.is-wide .logout-form {
+            display: inline-flex;
+            inline-size: auto;
+        }
+
+        .site-header.is-wide .btn-back-nav,
+        .site-header.is-wide .btn-logout {
+            inline-size: auto;
+            min-block-size: max(var(--target-size), 40px);
+            padding: 0.4rem 1.05rem;
+            border-radius: 25px;
+            font-size: 0.88rem;
         }
 
         /* Conteúdo Principal */
         main {
             flex: 1;
-            width: 100%;
-            max-width: 1060px;
-            margin: 0 auto;
-            padding: 2.5rem 5% 4rem;
+            inline-size: 100%;
+            max-inline-size: 1060px;
+            margin-inline: auto;
+            padding-block: clamp(1.5rem, 3.5vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
+            padding-inline: max(1rem, 4vw, env(safe-area-inset-left, 0px)) max(1rem, 4vw, env(safe-area-inset-right, 0px));
             display: flex;
             flex-direction: column;
-            gap: 2rem;
+            gap: clamp(1.35rem, 3vw, 2rem);
         }
 
         .hero-header {
             text-align: center;
-            max-width: 720px;
-            margin: 0 auto;
+            max-inline-size: 720px;
+            margin-inline: auto;
         }
 
         .hero-tag {
@@ -176,14 +379,14 @@
             font-size: 0.84rem;
             padding: 0.35rem 1rem;
             border-radius: 25px;
-            margin-bottom: 0.8rem;
+            margin-block-end: 0.8rem;
         }
 
         .hero-header h1 {
-            font-size: clamp(1.9rem, 4vw, 2.5rem);
+            font-size: clamp(1.6rem, 1.15rem + 2vw, 2.5rem);
             color: var(--text-dark);
             line-height: 1.2;
-            margin-bottom: 0.65rem;
+            margin-block-end: 0.65rem;
         }
 
         .hero-header h1 span {
@@ -192,7 +395,9 @@
 
         .hero-header p {
             color: var(--text-muted);
-            font-size: 1.02rem;
+            font-size: clamp(0.92rem, 0.88rem + 0.25vw, 1.02rem);
+            max-inline-size: 62ch;
+            margin-inline: auto;
         }
 
         /* Mensagens Django */
@@ -229,22 +434,28 @@
 
         /* Banner de Sessão em Andamento */
         .resume-banner {
+            container: resume / inline-size;
             background-color: var(--white);
             border-radius: 18px;
-            padding: 1.35rem 1.65rem;
+            padding: clamp(1.1rem, 2.5vw, 1.45rem) clamp(1.15rem, 3vw, 1.65rem);
             box-shadow: 0 8px 25px rgba(25, 130, 196, 0.1);
             border: 2px solid var(--yellow);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1.25rem;
+            gap: 1rem 1.25rem;
             flex-wrap: wrap;
         }
 
+        .resume-copy {
+            min-inline-size: 0;
+            flex: 1 1 240px;
+        }
+
         .resume-copy h2 {
-            font-size: 1.12rem;
+            font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.15rem);
             color: var(--text-dark);
-            margin-bottom: 0.2rem;
+            margin-block-end: 0.2rem;
         }
 
         .resume-copy p {
@@ -256,13 +467,14 @@
             display: flex;
             gap: 0.75rem;
             flex-wrap: wrap;
+            flex-shrink: 0;
         }
 
         .btn-resume {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 46px;
+            min-block-size: max(var(--target-size), 46px);
             padding: 0.65rem 1.35rem;
             border-radius: 12px;
             background-color: var(--yellow);
@@ -273,39 +485,65 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn-resume:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(255, 202, 58, 0.45);
+        .btn-resume:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) {
+            .btn-resume:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(255, 202, 58, 0.45);
+            }
+        }
+
+        @container resume (inline-size < 460px) {
+            .resume-actions,
+            .btn-resume {
+                inline-size: 100%;
+            }
         }
 
         /* Grade Principal: Configuração + Histórico */
+        .content-wrap {
+            container: individual-layout / inline-size;
+            inline-size: 100%;
+        }
+
         .content-grid {
             display: grid;
-            grid-template-columns: 1.35fr 1fr;
-            gap: 1.75rem;
+            grid-template-columns: 1fr;
+            gap: clamp(1.25rem, 2.8vw, 1.75rem);
             align-items: start;
         }
 
+        @container individual-layout (inline-size >= 820px) {
+            .content-grid {
+                grid-template-columns: 1.35fr 1fr;
+            }
+        }
+
         .panel-card {
+            container: panel / inline-size;
             background-color: var(--white);
             border-radius: 20px;
-            padding: 2rem;
+            padding: clamp(1.25rem, 3vw, 2rem);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-            border-top: 6px solid var(--blue);
+            border-block-start: 6px solid var(--blue);
             display: flex;
             flex-direction: column;
-            gap: 1.4rem;
+            gap: 1.35rem;
+            min-inline-size: 0;
         }
 
         .panel-card--history {
-            border-top-color: var(--purple);
+            border-block-start-color: var(--purple);
         }
 
         .panel-card h2 {
-            font-size: 1.35rem;
+            font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.38rem);
             color: var(--purple);
             position: relative;
-            padding-bottom: 0.5rem;
+            padding-block-end: 0.5rem;
         }
 
         .panel-card h2::after {
@@ -314,8 +552,8 @@
             height: 4px;
             background-color: var(--yellow);
             position: absolute;
-            bottom: 0;
-            left: 0;
+            inset-block-end: 0;
+            inset-inline-start: 0;
             border-radius: 2px;
         }
 
@@ -330,6 +568,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
+            min-inline-size: 0;
         }
 
         .field-group label {
@@ -339,10 +578,10 @@
         }
 
         .field-group select {
-            width: 100%;
+            inline-size: 100%;
             font: inherit;
             font-size: max(1rem, 1em);
-            min-height: 50px;
+            min-block-size: max(var(--target-size), 50px);
             padding: 0.7rem 2.5rem 0.7rem 0.95rem;
             border: 2px solid var(--border-soft);
             border-radius: 12px;
@@ -368,23 +607,42 @@
             display: flex;
             flex-direction: column;
             gap: 0.55rem;
+            min-inline-size: 0;
         }
 
         .choice-fieldset legend {
             font-size: 0.92rem;
             font-weight: 600;
             color: var(--text-muted);
-            margin-bottom: 0.2rem;
+            margin-block-end: 0.2rem;
         }
 
         .choice-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.65rem;
         }
 
+        @container panel (inline-size >= 440px) {
+            .choice-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @container panel (inline-size < 270px) {
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .choice-grid--3 {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: 1fr;
+        }
+
+        @container panel (inline-size >= 310px) {
+            .choice-grid--3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
 
         .choice-card {
@@ -392,12 +650,12 @@
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
-            min-height: 50px;
-            padding: 0.65rem 0.75rem;
+            min-block-size: max(var(--target-size), 50px);
+            padding: 0.65rem 0.7rem;
             border-radius: 12px;
             border: 2px solid var(--border-soft);
             background-color: var(--bg-light);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: var(--text-dark);
             cursor: pointer;
@@ -409,6 +667,7 @@
             accent-color: var(--blue);
             width: 17px;
             height: 17px;
+            flex-shrink: 0;
             cursor: pointer;
         }
 
@@ -437,30 +696,37 @@
             align-items: center;
             justify-content: center;
             gap: 0.6rem;
-            width: 100%;
-            min-height: 54px;
-            padding: 0.95rem 1.5rem;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 54px);
+            padding: 0.9rem 1.4rem;
             border: none;
             border-radius: 14px;
             background-color: var(--blue);
             color: var(--white);
             font: inherit;
-            font-size: 1.08rem;
+            font-size: clamp(1rem, 0.95rem + 0.25vw, 1.08rem);
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 8px 20px rgba(25, 130, 196, 0.3);
-            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
         }
 
-        .btn-start:hover {
-            background-color: var(--purple);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(106, 76, 147, 0.35);
+        .btn-start:active {
+            transform: scale(0.985);
+        }
+
+        @media (hover: hover) {
+            .btn-start:hover {
+                background-color: var(--purple);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(106, 76, 147, 0.35);
+            }
         }
 
         .btn-start svg {
             width: 20px;
             height: 20px;
+            flex-shrink: 0;
         }
 
         /* Aviso quando não há perguntas cadastradas */
@@ -468,7 +734,7 @@
             background-color: var(--bg-light);
             border: 2px dashed var(--border-soft);
             border-radius: 14px;
-            padding: 1.75rem;
+            padding: 1.5rem;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -497,8 +763,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 0.85rem;
-            padding: 0.95rem 1.1rem;
+            flex-wrap: wrap;
+            gap: 0.65rem 0.85rem;
+            padding: 0.95rem 1.05rem;
             border-radius: 14px;
             background-color: var(--bg-light);
             border: 1px solid var(--border-soft);
@@ -508,6 +775,8 @@
             display: flex;
             flex-direction: column;
             gap: 0.15rem;
+            min-inline-size: 0;
+            flex: 1 1 160px;
         }
 
         .history-score {
@@ -538,15 +807,21 @@
         }
 
         .history-link {
-            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            min-block-size: var(--target-size);
+            padding-inline: 0.25rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--blue);
             text-decoration: none;
         }
 
-        .history-link:hover {
-            color: var(--purple);
-            text-decoration: underline;
+        @media (hover: hover) {
+            .history-link:hover {
+                color: var(--purple);
+                text-decoration: underline;
+            }
         }
 
         .history-empty {
@@ -562,30 +837,76 @@
         .site-footer {
             background-color: var(--purple);
             color: var(--white);
-            padding: 1.75rem 5%;
+            padding-block: 1.4rem max(1.4rem, env(safe-area-inset-bottom, 0px));
+            padding-inline: max(1rem, 4vw, env(safe-area-inset-left, 0px)) max(1rem, 4vw, env(safe-area-inset-right, 0px));
             text-align: center;
         }
 
         .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
+            max-inline-size: 1200px;
+            margin-inline: auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.85);
+            gap: 0.5rem 1.25rem;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.88);
         }
 
         .footer-inner a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: var(--target-size);
             color: var(--yellow);
             text-decoration: none;
             font-weight: 600;
         }
 
-        .footer-inner a:hover {
-            color: var(--white);
+        @media (hover: hover) {
+            .footer-inner a:hover {
+                color: var(--white);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-inner {
+                flex-direction: column;
+                justify-content: center;
+                gap: 0.35rem;
+            }
+
+            .header-inner,
+            .header-right {
+                gap: 0.5rem;
+            }
+
+            .points-badge {
+                padding: 0.3rem 0.65rem;
+                font-size: 0.8rem;
+            }
+
+            .menu-button {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.84rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .menu-button span {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            .menu-button {
+                padding: 0.45rem;
+                min-inline-size: max(var(--target-size), 44px);
+            }
         }
 
         a:focus-visible,
@@ -596,23 +917,21 @@
             outline-offset: 2px;
         }
 
-        @media (max-width: 880px) {
-            .content-grid {
-                grid-template-columns: 1fr;
-            }
+        .site-footer a:focus-visible {
+            outline-color: var(--yellow);
         }
 
-        @media (max-width: 600px) {
-            .choice-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .panel-card {
-                padding: 1.5rem;
-            }
-
-            .footer-inner {
-                justify-content: center;
+        @media (forced-colors: active) {
+            .panel-card,
+            .resume-banner,
+            .user-menu,
+            .menu-button,
+            .points-badge,
+            .choice-card,
+            .btn-start,
+            .btn-resume,
+            .history-item {
+                border: 1px solid CanvasText;
             }
         }
 
@@ -628,13 +947,11 @@
 </head>
 <body>
 
-    <header class="site-header">
-        <nav class="site-nav" aria-label="Navegação do Modo Individual">
+    <header class="site-header" id="site-header">
+        <div class="header-inner" id="header-inner">
             <a href="{% url 'uniquiz:home' %}" class="logo">Uni<span>Quiz</span></a>
 
-            <div class="user-bar">
-                <a href="{% url 'uniquiz:tela-aluno' %}" class="btn-back-nav">&larr; Modos de Jogo</a>
-
+            <div class="header-right">
                 <div class="points-badge" aria-label="Pontuação total">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
@@ -642,12 +959,35 @@
                     <span>{{ user.pontuacao_total }} pts</span>
                 </div>
 
-                <form class="logout-form" action="{% url 'uniquiz:logout' %}" method="POST">
-                    {% csrf_token %}
-                    <button type="submit" class="btn-logout">Sair</button>
-                </form>
+                <nav class="site-nav" aria-label="Navegação do Modo Individual">
+                    <button
+                        class="menu-button"
+                        id="menu-button"
+                        type="button"
+                        popovertarget="individual-menu"
+                        popovertargetaction="toggle"
+                        aria-controls="individual-menu"
+                        aria-expanded="false"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                        <span>Menu</span>
+                    </button>
+
+                    <div id="individual-menu" class="user-menu" popover="auto">
+                        <a href="{% url 'uniquiz:tela-aluno' %}" class="btn-back-nav">&larr; Modos de Jogo</a>
+
+                        <form class="logout-form" action="{% url 'uniquiz:logout' %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-logout">Sair</button>
+                        </form>
+                    </div>
+                </nav>
             </div>
-        </nav>
+        </div>
     </header>
 
     <main>
@@ -679,105 +1019,107 @@
             </section>
         {% endif %}
 
-        <div class="content-grid">
-            <!-- Card de Configuração -->
-            <section class="panel-card" aria-labelledby="setup-heading">
-                <h2 id="setup-heading">Personalizar Sessão</h2>
+        <div class="content-wrap">
+            <div class="content-grid">
+                <!-- Card de Configuração -->
+                <section class="panel-card" aria-labelledby="setup-heading">
+                    <h2 id="setup-heading">Personalizar Sessão</h2>
 
-                {% if total_perguntas_disponiveis > 0 %}
-                    <form class="setup-form" action="{% url 'uniquiz:iniciar-individual' %}" method="POST">
-                        {% csrf_token %}
+                    {% if total_perguntas_disponiveis > 0 %}
+                        <form class="setup-form" action="{% url 'uniquiz:iniciar-individual' %}" method="POST">
+                            {% csrf_token %}
 
-                        <div class="field-group">
-                            <label for="categoria">Disciplina / Categoria</label>
-                            <select id="categoria" name="categoria">
-                                <option value="">Todas as categorias ({{ total_perguntas_disponiveis }} perguntas)</option>
-                                {% for cat in categorias_disponiveis %}
-                                    <option value="{{ cat.id }}">{{ cat.nome }} ({{ cat.total_perguntas }})</option>
-                                {% endfor %}
-                            </select>
+                            <div class="field-group">
+                                <label for="categoria">Disciplina / Categoria</label>
+                                <select id="categoria" name="categoria">
+                                    <option value="">Todas as categorias ({{ total_perguntas_disponiveis }} perguntas)</option>
+                                    {% for cat in categorias_disponiveis %}
+                                        <option value="{{ cat.id }}">{{ cat.nome }} ({{ cat.total_perguntas }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <fieldset class="choice-fieldset">
+                                <legend>Nível de Dificuldade</legend>
+                                <div class="choice-grid">
+                                    <label class="choice-card">
+                                        <input type="radio" name="nivel" value="" checked>
+                                        <span>Todos</span>
+                                    </label>
+                                    <label class="choice-card choice-card--lvl1">
+                                        <input type="radio" name="nivel" value="1">
+                                        <span>Fácil</span>
+                                    </label>
+                                    <label class="choice-card choice-card--lvl2">
+                                        <input type="radio" name="nivel" value="2">
+                                        <span>Médio</span>
+                                    </label>
+                                    <label class="choice-card choice-card--lvl3">
+                                        <input type="radio" name="nivel" value="3">
+                                        <span>Difícil</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="choice-fieldset">
+                                <legend>Quantidade de Perguntas</legend>
+                                <div class="choice-grid choice-grid--3">
+                                    <label class="choice-card">
+                                        <input type="radio" name="quantidade" value="5" checked>
+                                        <span>5 questões</span>
+                                    </label>
+                                    <label class="choice-card">
+                                        <input type="radio" name="quantidade" value="10">
+                                        <span>10 questões</span>
+                                    </label>
+                                    <label class="choice-card">
+                                        <input type="radio" name="quantidade" value="15">
+                                        <span>15 questões</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <button type="submit" class="btn-start">
+                                <span>Começar Quiz Individual</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                            </button>
+                        </form>
+                    {% else %}
+                        <div class="no-questions-box">
+                            <h3>Ainda não há perguntas cadastradas</h3>
+                            <p>Assim que um professor cadastrar questões no Painel Docente, elas aparecerão automaticamente aqui para você treinar!</p>
                         </div>
+                    {% endif %}
+                </section>
 
-                        <fieldset class="choice-fieldset">
-                            <legend>Nível de Dificuldade</legend>
-                            <div class="choice-grid">
-                                <label class="choice-card">
-                                    <input type="radio" name="nivel" value="" checked>
-                                    <span>Todos</span>
-                                </label>
-                                <label class="choice-card choice-card--lvl1">
-                                    <input type="radio" name="nivel" value="1">
-                                    <span>Fácil</span>
-                                </label>
-                                <label class="choice-card choice-card--lvl2">
-                                    <input type="radio" name="nivel" value="2">
-                                    <span>Médio</span>
-                                </label>
-                                <label class="choice-card choice-card--lvl3">
-                                    <input type="radio" name="nivel" value="3">
-                                    <span>Difícil</span>
-                                </label>
-                            </div>
-                        </fieldset>
+                <!-- Card de Histórico Recente -->
+                <section class="panel-card panel-card--history" aria-labelledby="history-heading">
+                    <h2 id="history-heading">Últimas Sessões</h2>
 
-                        <fieldset class="choice-fieldset">
-                            <legend>Quantidade de Perguntas</legend>
-                            <div class="choice-grid choice-grid--3">
-                                <label class="choice-card">
-                                    <input type="radio" name="quantidade" value="5" checked>
-                                    <span>5 questões</span>
-                                </label>
-                                <label class="choice-card">
-                                    <input type="radio" name="quantidade" value="10">
-                                    <span>10 questões</span>
-                                </label>
-                                <label class="choice-card">
-                                    <input type="radio" name="quantidade" value="15">
-                                    <span>15 questões</span>
-                                </label>
-                            </div>
-                        </fieldset>
-
-                        <button type="submit" class="btn-start">
-                            <span>Começar Quiz Individual</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polygon points="5 3 19 12 5 21 5 3"/>
-                            </svg>
-                        </button>
-                    </form>
-                {% else %}
-                    <div class="no-questions-box">
-                        <h3>Ainda não há perguntas cadastradas</h3>
-                        <p>Assim que um professor cadastrar questões no Painel Docente, elas aparecerão automaticamente aqui para você treinar!</p>
-                    </div>
-                {% endif %}
-            </section>
-
-            <!-- Card de Histórico Recente -->
-            <section class="panel-card panel-card--history" aria-labelledby="history-heading">
-                <h2 id="history-heading">Últimas Sessões</h2>
-
-                {% if historico %}
-                    <ul class="history-list">
-                        {% for item in historico %}
-                            <li class="history-item">
-                                <div class="history-meta">
-                                    <span class="history-score">{{ item.pontuacao_final }} pts</span>
-                                    <span class="history-sub">
-                                        {{ item.total_acertos }}/{{ item.total_respostas }} acertos • {{ item.data_inicio|date:"d/m/Y H:i" }}
-                                    </span>
-                                </div>
-                                <div class="history-right">
-                                    <span class="accuracy-pill">{{ item.taxa_acerto }}%</span>
-                                    <a href="{% url 'uniquiz:jogar-individual' item.id %}" class="history-link">Revisar</a>
-                                </div>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                {% else %}
-                    <p class="history-empty">Você ainda não concluiu nenhuma sessão individual. Inicie seu primeiro treino ao lado!</p>
-                {% endif %}
-            </section>
+                    {% if historico %}
+                        <ul class="history-list">
+                            {% for item in historico %}
+                                <li class="history-item">
+                                    <div class="history-meta">
+                                        <span class="history-score">{{ item.pontuacao_final }} pts</span>
+                                        <span class="history-sub">
+                                            {{ item.total_acertos }}/{{ item.total_respostas }} acertos • {{ item.data_inicio|date:"d/m/Y H:i" }}
+                                        </span>
+                                    </div>
+                                    <div class="history-right">
+                                        <span class="accuracy-pill">{{ item.taxa_acerto }}%</span>
+                                        <a href="{% url 'uniquiz:jogar-individual' item.id %}" class="history-link">Revisar</a>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="history-empty">Você ainda não concluiu nenhuma sessão individual. Inicie seu primeiro treino ao lado!</p>
+                    {% endif %}
+                </section>
+            </div>
         </div>
     </main>
 
@@ -787,6 +1129,105 @@
             <a href="{% url 'uniquiz:tela-aluno' %}">Voltar para a Área do Aluno</a>
         </div>
     </footer>
+
+    <script>
+        (() => {
+            const header = document.getElementById('site-header');
+            const inner = document.getElementById('header-inner');
+            const menuButton = document.getElementById('menu-button');
+            const menu = document.getElementById('individual-menu');
+            if (!header || !inner || !menuButton || !menu) return;
+
+            const hasNativePopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+            if (!hasNativePopover) {
+                const script = document.createElement('script');
+                script.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+                script.defer = true;
+                document.head.appendChild(script);
+            }
+
+            let lastCollapsedWidth = 0;
+
+            const updateHeaderOffset = () => {
+                document.documentElement.style.setProperty(
+                    '--header-offset',
+                    `${Math.ceil(header.getBoundingClientRect().height) + 12}px`
+                );
+            };
+
+            const isMenuOpen = () => {
+                try {
+                    return menu.matches(':popover-open');
+                } catch {
+                    return menu.classList.contains(':popover-open');
+                }
+            };
+
+            const syncLayout = (force = false) => {
+                const currentWidth = Math.round(header.clientWidth);
+                const currentlyWide = header.classList.contains('is-wide');
+
+                if (!force && !currentlyWide && currentWidth <= lastCollapsedWidth) {
+                    updateHeaderOffset();
+                    return;
+                }
+
+                const wasOpen = !currentlyWide && isMenuOpen();
+
+                header.classList.add('is-measuring');
+                menu.removeAttribute('popover');
+                header.classList.add('is-wide');
+
+                const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+
+                if (fitsInline) {
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    lastCollapsedWidth = 0;
+                } else {
+                    header.classList.remove('is-wide');
+                    menu.setAttribute('popover', 'auto');
+                    lastCollapsedWidth = currentWidth;
+                    if (wasOpen && typeof menu.showPopover === 'function') {
+                        try {
+                            menu.showPopover();
+                        } catch {
+                            /* ignorado caso o polyfill ainda esteja carregando */
+                        }
+                    }
+                }
+
+                updateHeaderOffset();
+                requestAnimationFrame(() => header.classList.remove('is-measuring'));
+            };
+
+            menu.addEventListener('toggle', (event) => {
+                menuButton.setAttribute('aria-expanded', String(event.newState === 'open'));
+            });
+
+            let rafId = 0;
+            const scheduleSync = (force = false) => {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(() => {
+                    rafId = 0;
+                    syncLayout(force);
+                });
+            };
+
+            if (typeof ResizeObserver === 'function') {
+                const observer = new ResizeObserver(() => scheduleSync(false));
+                observer.observe(header);
+                observer.observe(menu);
+            } else {
+                window.addEventListener('resize', () => scheduleSync(true));
+            }
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => scheduleSync(true));
+            }
+
+            syncLayout(true);
+        })();
+    </script>
 
 </body>
 </html>

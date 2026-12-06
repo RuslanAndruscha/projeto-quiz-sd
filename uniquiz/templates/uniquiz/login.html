@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Login - UniQuiz</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         /* Variáveis de Cores da Identidade Visual */
         :root {
@@ -17,48 +17,91 @@
             --green: #8ac926;
             --blue: #1982c4;
             --purple: #6a4c93;
-            
+
             --bg-light: #f9f9fc;
             --text-dark: #2d3142;
+            --text-muted: #555a6e;
+            --border-soft: #e1e4ee;
             --white: #ffffff;
+
+            --target-size: 24px;
+        }
+
+        @media (pointer: coarse) {
+            :root {
+                --target-size: 44px;
+            }
         }
 
         /* Reset Global */
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
         }
 
         /* Fundo em tela cheia com gradiente suave */
         body {
+            font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, rgba(25, 130, 196, 0.08) 0%, rgba(138, 201, 38, 0.08) 100%);
+            background-color: var(--bg-light);
             color: var(--text-dark);
+            line-height: 1.6;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            min-block-size: 100dvh;
+            padding-block: max(1.5rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-bottom, 0px));
+            padding-inline: max(1rem, 4vw, env(safe-area-inset-left, 0px)) max(1rem, 4vw, env(safe-area-inset-right, 0px));
+            overflow-wrap: break-word;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-wrap: balance;
+        }
+
+        p {
+            text-wrap: pretty;
+        }
+
+        :where(a, code) {
+            overflow-wrap: anywhere;
+        }
+
+        :where(button, input, a) {
+            min-block-size: var(--target-size);
         }
 
         /* Card Central do Login */
         .login-wrapper {
+            container: auth-card / inline-size;
             background-color: var(--white);
-            padding: 3.5rem 3rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            width: 100%;
-            max-width: 450px;
+            padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1.25rem, 5vw, 2.75rem);
+            border-radius: clamp(16px, 3vw, 20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            inline-size: 100%;
+            max-inline-size: 450px;
             text-align: center;
         }
 
         .logo {
-            font-size: 2.2rem;
+            font-size: clamp(1.85rem, 1.5rem + 1.4vw, 2.25rem);
             font-weight: 700;
             color: var(--purple);
             text-decoration: none;
-            display: inline-block;
-            margin-bottom: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: max(var(--target-size), 44px);
+            margin-block-end: 0.35rem;
         }
 
         .logo span {
@@ -66,32 +109,36 @@
         }
 
         .login-subtitle {
-            color: #555;
-            margin-bottom: 2.5rem;
-            font-size: 1rem;
+            color: var(--text-muted);
+            margin-block-end: clamp(1.5rem, 4vw, 2.25rem);
+            font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
         }
 
         /* Estrutura do Formulário */
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-block-end: 1.25rem;
             text-align: left;
         }
 
         .form-group label {
             display: block;
             font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #555;
-            font-size: 0.95rem;
+            margin-block-end: 0.45rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
         }
 
         .form-group input {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid #e1e1e1;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 48px);
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--border-soft);
             border-radius: 10px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: max(1rem, 1em);
+            color: var(--text-dark);
+            background-color: var(--white);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .form-group input:focus {
@@ -100,17 +147,21 @@
             box-shadow: 0 0 0 3px rgba(25, 130, 196, 0.2);
         }
 
+        .form-group input:user-invalid {
+            border-color: var(--red);
+        }
+
         /* Mensagens do Django */
         .messages {
-            margin-bottom: 1.5rem;
+            margin-block-end: 1.35rem;
             display: flex;
             flex-direction: column;
             gap: 0.6rem;
         }
 
         .alert {
-            padding: 0.8rem;
-            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
             font-size: 0.9rem;
             font-weight: 600;
             text-align: center;
@@ -135,48 +186,95 @@
 
         /* Botão de Envio */
         .btn-submit {
-            width: 100%;
-            padding: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 52px);
+            padding: 0.9rem 1.25rem;
             border: none;
-            border-radius: 10px;
-            font-size: 1.1rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: clamp(1rem, 0.95rem + 0.25vw, 1.08rem);
             font-weight: 700;
             color: var(--white);
             background-color: var(--blue);
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+            margin-block-start: 0.65rem;
         }
 
-        .btn-submit:hover {
-            background-color: var(--purple);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(106, 76, 147, 0.3);
+        .btn-submit:active {
+            transform: scale(0.985);
+        }
+
+        @media (hover: hover) {
+            .btn-submit:hover {
+                background-color: var(--purple);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(106, 76, 147, 0.3);
+            }
         }
 
         /* Link para Cadastro */
         .register-link {
-            display: inline-block;
-            margin-top: 2rem;
-            font-size: 0.95rem;
-            color: #555;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-block-start: 1.5rem;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.94rem;
+            color: var(--text-muted);
             text-decoration: none;
+            border-radius: 8px;
         }
 
         .register-link span {
             color: var(--blue);
             font-weight: 600;
-            transition: color 0.3s ease;
+            transition: color 0.25s ease;
         }
 
-        .register-link:hover span {
-            color: var(--purple);
+        @media (hover: hover) {
+            .register-link:hover span {
+                color: var(--purple);
+            }
+        }
+
+        /* Acessibilidade: Foco Visível */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--purple);
+            outline-offset: 2px;
+        }
+
+        /* Alto contraste do sistema */
+        @media (forced-colors: active) {
+            .login-wrapper,
+            .form-group input,
+            .btn-submit,
+            .alert {
+                border: 1px solid CanvasText;
+            }
+        }
+
+        /* Preferência por redução de movimento */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="login-wrapper">
+    <main class="login-wrapper">
         <a href="{% url 'uniquiz:home' %}" class="logo">Uni<span>Quiz</span></a>
         <p class="login-subtitle">Acesse sua conta para continuar a jornada</p>
         
@@ -213,7 +311,7 @@
         <a href="{% url 'uniquiz:cadastro' %}" class="register-link">
             Ainda não tem conta? <span>Cadastre-se aqui</span>
         </a>
-    </div>
+    </main>
 
 </body>
 </html>

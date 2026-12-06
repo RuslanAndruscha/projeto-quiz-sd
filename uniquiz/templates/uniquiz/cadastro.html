@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Cadastro - UniQuiz</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,48 +16,92 @@
             --green: #8ac926;
             --blue: #1982c4;
             --purple: #6a4c93;
+
+            --bg-light: #f9f9fc;
             --text-dark: #2d3142;
+            --text-muted: #555a6e;
+            --border-soft: #e1e4ee;
             --white: #ffffff;
+
+            --target-size: 24px;
         }
 
-        * {
+        @media (pointer: coarse) {
+            :root {
+                --target-size: 44px;
+            }
+        }
+
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
+            font-family: 'Poppins', sans-serif;
             background: linear-gradient(
                 135deg,
                 rgba(25, 130, 196, 0.08) 0%,
                 rgba(138, 201, 38, 0.08) 100%
             );
+            background-color: var(--bg-light);
             color: var(--text-dark);
+            line-height: 1.6;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            padding: 2rem 1rem;
+            min-block-size: 100dvh;
+            padding-block: max(1.5rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-bottom, 0px));
+            padding-inline: max(1rem, 4vw, env(safe-area-inset-left, 0px)) max(1rem, 4vw, env(safe-area-inset-right, 0px));
+            overflow-wrap: break-word;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-wrap: balance;
+        }
+
+        p {
+            text-wrap: pretty;
+        }
+
+        :where(a, code) {
+            overflow-wrap: anywhere;
+        }
+
+        :where(button, input, select, a) {
+            min-block-size: var(--target-size);
         }
 
         .cadastro-wrapper {
+            container: cadastro-card / inline-size;
             background-color: var(--white);
-            padding: 3rem;
-            border-radius: 20px;
+            padding: clamp(1.6rem, 4.5vw, 3rem) clamp(1.2rem, 4.5vw, 2.75rem);
+            border-radius: clamp(16px, 3vw, 20px);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            width: 100%;
-            max-width: 550px;
+            inline-size: 100%;
+            max-inline-size: 560px;
             text-align: center;
         }
 
         .logo {
-            font-size: 2.2rem;
+            font-size: clamp(1.85rem, 1.5rem + 1.4vw, 2.25rem);
             font-weight: 700;
             color: var(--purple);
             text-decoration: none;
-            display: inline-block;
-            margin-bottom: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: max(var(--target-size), 44px);
+            margin-block-end: 0.35rem;
         }
 
         .logo span {
@@ -65,41 +109,48 @@
         }
 
         .cadastro-subtitle {
-            color: #555;
-            margin-bottom: 2rem;
-            font-size: 1rem;
+            color: var(--text-muted);
+            margin-block-end: clamp(1.4rem, 3.5vw, 2rem);
+            font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
         }
 
         .form-row {
-            display: flex;
-            gap: 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
         }
 
-        .form-row .form-group {
-            flex: 1;
+        @container cadastro-card (inline-size >= 420px) {
+            .form-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+            }
         }
 
         .form-group {
-            margin-bottom: 1.2rem;
+            margin-block-end: 1.15rem;
             text-align: left;
+            min-inline-size: 0;
         }
 
         .form-group label {
             display: block;
             font-weight: 600;
-            margin-bottom: 0.4rem;
-            color: #555;
-            font-size: 0.95rem;
+            margin-block-end: 0.4rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
         }
 
         .form-group input,
         .form-group select {
-            width: 100%;
-            padding: 0.9rem;
-            border: 2px solid #e1e1e1;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 48px);
+            padding: 0.78rem 0.95rem;
+            border: 2px solid var(--border-soft);
             border-radius: 10px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: max(1rem, 1em);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
             background-color: var(--white);
             color: var(--text-dark);
         }
@@ -108,9 +159,10 @@
             appearance: none;
             -webkit-appearance: none;
             -moz-appearance: none;
-            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            padding-inline-end: 2.5rem;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555a6e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
             background-repeat: no-repeat;
-            background-position: right 1rem center;
+            background-position: right 0.95rem center;
             background-size: 1em;
             cursor: pointer;
         }
@@ -119,28 +171,33 @@
         .form-group select:focus {
             outline: none;
             border-color: var(--green);
-            box-shadow: 0 0 0 3px rgba(138, 201, 38, 0.2);
+            box-shadow: 0 0 0 3px rgba(138, 201, 38, 0.22);
+        }
+
+        .form-group input:user-invalid,
+        .form-group select:user-invalid {
+            border-color: var(--red);
         }
 
         .messages {
-            margin-bottom: 1.5rem;
+            margin-block-end: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
         }
 
         .alert {
-            padding: 0.8rem;
-            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
             font-size: 0.9rem;
             font-weight: 600;
             text-align: center;
-        }
-
-        .alert-success {
-            background-color: rgba(138, 201, 38, 0.15);
-            color: #4f7d12;
+            background-color: rgba(25, 130, 196, 0.12);
+            color: var(--blue);
         }
 
         .alert-error {
-            background-color: rgba(255, 89, 94, 0.1);
+            background-color: rgba(255, 89, 94, 0.12);
             color: var(--red);
         }
 
@@ -156,61 +213,103 @@
 
         /* Botão de Envio (Destaque Verde para Cadastro) */
         .btn-submit {
-            width: 100%;
-            padding: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 52px);
+            padding: 0.9rem 1.25rem;
             border: none;
-            border-radius: 10px;
-            font-size: 1.1rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: clamp(1rem, 0.95rem + 0.25vw, 1.08rem);
             font-weight: 700;
             color: var(--white);
             background-color: var(--green);
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 0.5rem;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+            margin-block-start: 0.45rem;
         }
 
-        .btn-submit:hover {
-            background-color: var(--yellow);
-            color: var(--text-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 202, 58, 0.4);
+        .btn-submit:active {
+            transform: scale(0.985);
+        }
+
+        @media (hover: hover) {
+            .btn-submit:hover {
+                background-color: var(--yellow);
+                color: var(--text-dark);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(255, 202, 58, 0.4);
+            }
         }
 
         .login-link {
-            display: inline-block;
-            margin-top: 1.5rem;
-            font-size: 0.95rem;
-            color: #555;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-block-start: 1.4rem;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.94rem;
+            color: var(--text-muted);
             text-decoration: none;
+            border-radius: 8px;
         }
 
         .login-link span {
             color: var(--blue);
             font-weight: 600;
-            transition: color 0.3s ease;
+            transition: color 0.25s ease;
         }
 
-        .login-link:hover span {
-            color: var(--purple);
+        @media (hover: hover) {
+            .login-link:hover span {
+                color: var(--purple);
+            }
         }
 
-        @media (max-width: 480px) {
-            .form-row {
-                flex-direction: column;
-                gap: 0;
+        /* Acessibilidade: Foco Visível */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--purple);
+            outline-offset: 2px;
+        }
+
+        /* Alto contraste do sistema */
+        @media (forced-colors: active) {
+            .cadastro-wrapper,
+            .form-group input,
+            .form-group select,
+            .btn-submit,
+            .alert {
+                border: 1px solid CanvasText;
+            }
+        }
+
+        /* Preferência por redução de movimento */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 <body>
-    <div class="cadastro-wrapper">
+    <main class="cadastro-wrapper">
         <a href="{% url 'uniquiz:home' %}" class="logo">Uni<span>Quiz</span></a>
         <p class="cadastro-subtitle">Junte-se à plataforma e gamifique seus estudos</p>
 
         {% if messages %}
             <div class="messages" role="status" aria-live="polite">
                 {% for message in messages %}
-                    <div class="alert alert-{{ message.tags }}">
+                    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-error{% endif %}">
                         {{ message }}
                     </div>
                 {% endfor %}
@@ -265,6 +364,6 @@
         <a href="{% url 'uniquiz:login' %}" class="login-link">
             Já possui uma conta? <span>Faça login aqui</span>
         </a>
-    </div>
+    </main>
 </body>
 </html>

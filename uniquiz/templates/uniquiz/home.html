@@ -2,63 +2,128 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>UniQuiz - O App de Q&A para Universitários</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
-        /* Variáveis de Cores */
+        /* Variáveis de Cores e Dimensões */
         :root {
             --red: #ff595e;
             --yellow: #ffca3a;
             --green: #8ac926;
             --blue: #1982c4;
             --purple: #6a4c93;
-            
+
             --bg-light: #f9f9fc;
             --text-dark: #2d3142;
+            --text-muted: #555a6e;
+            --border-soft: #e6e8f0;
             --white: #ffffff;
+
+            --target-size: 24px;
+            --header-offset: 5rem;
+        }
+
+        @media (pointer: coarse) {
+            :root {
+                --target-size: 44px;
+            }
         }
 
         /* Reset e Configurações Globais */
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
             scroll-behavior: smooth;
+            scroll-padding-block-start: calc(var(--header-offset) + env(safe-area-inset-top, 0px));
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
+            font-family: 'Poppins', sans-serif;
             background-color: var(--bg-light);
             color: var(--text-dark);
             line-height: 1.6;
+            min-block-size: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-wrap: break-word;
         }
 
-        /* Cabeçalho de Navegação */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
+        img,
+        video {
+            max-inline-size: 100%;
+            block-size: auto;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-wrap: balance;
+        }
+
+        p,
+        li {
+            text-wrap: pretty;
+        }
+
+        :where(a, code) {
+            overflow-wrap: anywhere;
+        }
+
+        :where(button, [role="button"], nav a) {
+            min-block-size: var(--target-size);
+            min-inline-size: var(--target-size);
+        }
+
+        /* Cabeçalho de Navegação Responsivo */
+        .site-header {
+            position: sticky;
+            inset-block-start: 0;
+            inline-size: 100%;
             background-color: var(--white);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding-block-start: env(safe-area-inset-top, 0px);
             z-index: 1000;
         }
 
-        nav {
+        .site-header.is-measuring *,
+        .site-header.is-measuring *::before,
+        .site-header.is-measuring *::after {
+            transition: none !important;
+        }
+
+        .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 5%;
+            gap: 0.75rem 1.25rem;
+            max-inline-size: 1200px;
+            margin-inline: auto;
+            padding-block: 0.75rem;
+            padding-inline: max(1rem, 4vw, env(safe-area-inset-left, 0px)) max(1rem, 4vw, env(safe-area-inset-right, 0px));
+        }
+
+        .header-inner > * {
+            flex-shrink: 0;
+            white-space: nowrap;
         }
 
         .logo {
-            font-size: 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            min-block-size: max(var(--target-size), 40px);
+            font-size: clamp(1.45rem, 1.2rem + 1vw, 1.8rem);
             font-weight: 700;
             color: var(--purple);
             text-decoration: none;
@@ -68,65 +133,269 @@
             color: var(--red);
         }
 
-        .nav-links {
+        .site-nav {
             display: flex;
-            list-style: none;
-            gap: 2rem;
             align-items: center;
         }
 
-        .nav-links a {
+        /* Botão de Menu (Layout Compacto / Mobile e Tablet) */
+        .menu-button {
+            anchor-name: --menu-button;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-block-size: max(var(--target-size), 42px);
+            padding: 0.45rem 0.95rem;
+            border-radius: 25px;
+            background-color: var(--bg-light);
+            color: var(--purple);
+            border: 1.5px solid var(--border-soft);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .menu-button svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .menu-button:active {
+            transform: scale(0.97);
+        }
+
+        @media (hover: hover) {
+            .menu-button:hover {
+                background-color: rgba(106, 76, 147, 0.1);
+                border-color: var(--purple);
+            }
+        }
+
+        /* Menu Popover no Layout Compacto */
+        .site-menu {
+            position: fixed;
+            inset: auto;
+            inset-block-start: calc(4.25rem + env(safe-area-inset-top, 0px));
+            inset-block-start: anchor(--menu-button bottom);
+            inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+            inline-size: min(84dvw, 18.5rem);
+            max-inline-size: calc(100dvw - 2rem);
+            block-size: fit-content;
+            max-block-size: calc(100dvh - 5.5rem - env(safe-area-inset-top, 0px));
+            margin-block-start: 0.5rem;
+            padding: 1rem;
+            border-radius: 18px;
+            border: 1px solid var(--border-soft);
+            background-color: var(--white);
+            box-shadow: 0 18px 40px rgba(45, 49, 66, 0.16);
+            list-style: none;
+            overflow: auto;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.55rem;
+            opacity: 0;
+            translate: 0 -6px;
+            transition:
+                opacity 0.2s ease,
+                translate 0.2s ease,
+                display 0.2s ease,
+                overlay 0.2s ease;
+            transition-behavior: allow-discrete;
+        }
+
+        .site-menu:is(:popover-open, .\:popover-open) {
+            display: flex;
+            opacity: 1;
+            translate: 0 0;
+        }
+
+        @starting-style {
+            .site-menu:is(:popover-open, .\:popover-open) {
+                opacity: 0;
+                translate: 0 -6px;
+            }
+        }
+
+        .site-menu::backdrop {
+            background-color: rgba(45, 49, 66, 0.16);
+        }
+
+        @supports not selector(:popover-open) {
+            .site-header:not(.is-wide) .site-menu:not(.\:popover-open) {
+                display: none;
+            }
+        }
+
+        .site-menu li {
+            display: flex;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 44px);
+            padding: 0.5rem 0.9rem;
+            border-radius: 12px;
             text-decoration: none;
             color: var(--text-dark);
             font-weight: 600;
-            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        .nav-links a:hover {
-            color: var(--blue);
+        .nav-link[aria-current="page"] {
+            color: var(--purple);
+            background-color: rgba(106, 76, 147, 0.08);
+            border-inline-start: 3px solid var(--purple);
         }
 
-        /* Botão de Cadastro no Menu */
+        @media (hover: hover) {
+            .nav-link:hover {
+                color: var(--blue);
+                background-color: rgba(25, 130, 196, 0.08);
+            }
+        }
+
+        /* Botões de Ação no Menu */
         .btn-nav-login {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 44px);
             background-color: var(--blue);
-            color: var(--white) !important;
-            padding: 0.5rem 1.5rem;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-nav-login:hover {
-            background-color: var(--purple);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(106, 76, 147, 0.3);
+            color: var(--white);
+            padding: 0.55rem 1.4rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
         }
 
         .logout-form {
-            display: inline;
+            display: flex;
+            inline-size: 100%;
         }
 
         .btn-nav-logout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 44px);
             background-color: rgba(255, 89, 94, 0.12);
             color: var(--red);
             border: none;
-            padding: 0.5rem 1.25rem;
-            border-radius: 25px;
+            padding: 0.55rem 1.25rem;
+            border-radius: 12px;
+            font-family: inherit;
             font-weight: 600;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
         }
 
-        .btn-nav-logout:hover {
-            background-color: var(--red);
-            color: var(--white);
-            transform: translateY(-2px);
+        @media (hover: hover) {
+            .btn-nav-login:hover {
+                background-color: var(--purple);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 10px rgba(106, 76, 147, 0.3);
+            }
+
+            .btn-nav-logout:hover {
+                background-color: var(--red);
+                color: var(--white);
+                transform: translateY(-2px);
+            }
         }
 
-        /* Estrutura das Seções */
+        /* Layout Amplo (Desktop e Telas onde o Menu cabe em linha) */
+        .site-header.is-wide .menu-button {
+            display: none;
+        }
+
+        .site-header.is-wide .site-menu {
+            position: static;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1.5rem;
+            inline-size: auto;
+            max-inline-size: none;
+            block-size: auto;
+            max-block-size: none;
+            overflow: visible;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            opacity: 1;
+            translate: none;
+        }
+
+        .site-header.is-wide .site-menu::backdrop {
+            display: none;
+        }
+
+        .site-header.is-wide .site-menu li {
+            display: inline-flex;
+        }
+
+        .site-header.is-wide .nav-link {
+            inline-size: auto;
+            min-block-size: max(var(--target-size), 40px);
+            padding: 0.35rem 0.25rem;
+            border-radius: 6px;
+            background: transparent;
+            border-inline-start: none;
+        }
+
+        .site-header.is-wide .nav-link[aria-current="page"] {
+            color: var(--purple);
+            background: transparent;
+            border-inline-start: none;
+            border-block-end: 3px solid var(--purple);
+            border-radius: 0;
+        }
+
+        .site-header.is-wide .btn-nav-login {
+            inline-size: auto;
+            min-block-size: max(var(--target-size), 40px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+        }
+
+        .site-header.is-wide .logout-form {
+            display: inline-flex;
+            inline-size: auto;
+        }
+
+        .site-header.is-wide .btn-nav-logout {
+            inline-size: auto;
+            min-block-size: max(var(--target-size), 40px);
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+        }
+
+        /* Estrutura Principal e Seções */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
         section {
-            min-height: 100vh;
-            padding: 100px 5% 50px;
+            padding-block: clamp(3.25rem, 7dvh, 5.5rem);
+            padding-inline: max(1rem, 5vw, env(safe-area-inset-left, 0px)) max(1rem, 5vw, env(safe-area-inset-right, 0px));
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -134,11 +403,12 @@
         }
 
         .section-title {
-            font-size: 2.5rem;
+            font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem);
             color: var(--purple);
-            margin-bottom: 2rem;
+            margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
             text-align: center;
             position: relative;
+            padding-block-end: 0.85rem;
         }
 
         .section-title::after {
@@ -147,27 +417,30 @@
             height: 4px;
             background-color: var(--yellow);
             position: absolute;
-            bottom: -10px;
-            left: 50%;
+            inset-block-end: 0;
+            inset-inline-start: 50%;
             transform: translateX(-50%);
             border-radius: 2px;
         }
 
         /* Seção Home (Hero) */
         #home {
+            min-block-size: calc(100dvh - var(--header-offset));
             background: linear-gradient(135deg, rgba(25, 130, 196, 0.08) 0%, rgba(138, 201, 38, 0.08) 100%);
             text-align: center;
         }
 
         .hero-content {
-            max-width: 800px;
+            max-inline-size: 800px;
+            inline-size: 100%;
+            margin-inline: auto;
         }
 
         .hero-content h1 {
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 1.25rem + 3vw, 3.5rem);
             color: var(--text-dark);
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
+            margin-block-end: clamp(1rem, 2.5vw, 1.5rem);
+            line-height: 1.18;
         }
 
         .hero-content h1 span {
@@ -175,133 +448,233 @@
         }
 
         .hero-content p {
-            font-size: 1.2rem;
-            color: #555;
-            margin-bottom: 2.5rem;
+            font-size: clamp(0.98rem, 0.9rem + 0.45vw, 1.2rem);
+            color: var(--text-muted);
+            max-inline-size: 62ch;
+            margin-inline: auto;
+            margin-block-end: clamp(1.75rem, 3.5vw, 2.5rem);
         }
 
         /* Botão Principal (Call to Action) */
         .btn-cta {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: 52px;
+            max-inline-size: 100%;
             background-color: var(--red);
             color: var(--white);
-            padding: 1rem 2.5rem;
-            font-size: 1.2rem;
+            padding: clamp(0.85rem, 2vw, 1rem) clamp(1.75rem, 4vw, 2.5rem);
+            font-size: clamp(1rem, 0.92rem + 0.4vw, 1.2rem);
             font-weight: 700;
             border-radius: 30px;
             text-decoration: none;
             box-shadow: 0 8px 20px rgba(255, 89, 94, 0.4);
-            transition: all 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
         }
 
-        .btn-cta:hover {
-            background-color: var(--yellow);
-            color: var(--text-dark);
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 10px 25px rgba(255, 202, 58, 0.5);
+        .btn-cta:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) {
+            .btn-cta:hover {
+                background-color: var(--yellow);
+                color: var(--text-dark);
+                transform: translateY(-3px) scale(1.02);
+                box-shadow: 0 10px 25px rgba(255, 202, 58, 0.5);
+            }
         }
 
         /* Seção Sobre */
         #sobre {
             background-color: var(--white);
-            min-height: auto;
-            padding-bottom: 100px;
+            padding-block-end: clamp(3.5rem, 8dvh, 6rem);
+        }
+
+        .features-container {
+            container: features / inline-size;
+            inline-size: 100%;
+            max-inline-size: 1040px;
+            margin-inline: auto;
         }
 
         .features-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            justify-content: center;
-            max-width: 1000px;
-            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(1.15rem, 2.5vw, 2rem);
+            margin-block-start: clamp(1rem, 2vw, 2rem);
+            inline-size: 100%;
         }
 
         .feature-card {
             background-color: var(--bg-light);
-            padding: 2.5rem;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
             border-radius: 15px;
-            width: 100%;
-            max-width: 300px;
+            inline-size: 100%;
+            min-inline-size: 0;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
-            border-bottom: 4px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border-block-end: 4px solid transparent;
             transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
-        .feature-card:hover {
-            transform: translateY(-10px);
+        .feature-card h3 {
+            font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+            margin-block-end: 0.85rem;
+            color: var(--text-dark);
         }
 
-        .feature-card:nth-child(1):hover { border-color: var(--blue); }
-        .feature-card:nth-child(2):hover { border-color: var(--green); }
-        .feature-card:nth-child(3):hover { border-color: var(--purple); }
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
+        }
 
-        .feature-card h3 {
-            margin-bottom: 1rem;
-            color: var(--text-dark);
+        @media (hover: hover) {
+            .feature-card:hover {
+                transform: translateY(-8px);
+            }
+
+            .feature-card:nth-child(1):hover { border-color: var(--blue); }
+            .feature-card:nth-child(2):hover { border-color: var(--green); }
+            .feature-card:nth-child(3):hover { border-color: var(--purple); }
+        }
+
+        /* Tablet: 2 colunas com terceiro card centralizado */
+        @container features (inline-size >= 560px) and (inline-size < 860px) {
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .feature-card:nth-child(3) {
+                grid-column: 1 / -1;
+                max-inline-size: 28rem;
+                margin-inline: auto;
+            }
+        }
+
+        /* Desktop: 3 colunas equilibradas */
+        @container features (inline-size >= 860px) {
+            .features-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
 
         /* Rodapé / Contato */
         footer {
             background-color: var(--purple);
             color: var(--white);
-            padding: 4rem 5% 2rem;
+            padding-block: clamp(2.75rem, 5vw, 4rem) max(1.75rem, env(safe-area-inset-bottom, 0px));
+            padding-inline: max(1rem, 5vw, env(safe-area-inset-left, 0px)) max(1rem, 5vw, env(safe-area-inset-right, 0px));
             text-align: center;
         }
 
         .footer-content {
-            max-width: 800px;
-            margin: 0 auto;
+            max-inline-size: 800px;
+            margin-inline: auto;
         }
 
         .footer-content h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
+            font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+            margin-block-end: 1rem;
             color: var(--yellow);
         }
 
         .footer-content p {
-            margin-bottom: 2rem;
-            color: #ddd;
+            margin-block-end: 1.75rem;
+            color: #e6e3f0;
+            font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
         }
 
         .contact-links {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
-            gap: 2rem;
-            margin-bottom: 3rem;
+            align-items: center;
+            gap: 0.65rem 1.75rem;
+            margin-block-end: 2.25rem;
         }
 
         .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: max(var(--target-size), 40px);
+            padding-inline: 0.35rem;
             color: var(--white);
             text-decoration: none;
             font-weight: 600;
-            font-size: 1.1rem;
-            transition: color 0.3s ease;
+            font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+            transition: color 0.25s ease;
         }
 
-        .contact-links a:hover {
-            color: var(--red);
+        @media (hover: hover) {
+            .contact-links a:hover {
+                color: var(--yellow);
+            }
         }
 
         .copyright {
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding-top: 1.5rem;
-            font-size: 0.9rem;
-            color: #bbb;
+            border-block-start: 1px solid rgba(255, 255, 255, 0.2);
+            padding-block-start: 1.5rem;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.8);
         }
 
-        /* Responsividade  Tablet*/
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none; 
+        @media (max-width: 360px) {
+            .menu-button span {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
             }
-            .hero-content h1 {
-                font-size: 2.5rem;
+
+            .menu-button {
+                padding: 0.45rem;
+                min-inline-size: max(var(--target-size), 44px);
             }
-            section {
-                padding: 120px 5% 50px;
+        }
+
+        /* Acessibilidade: Foco Visível */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--purple);
+            outline-offset: 3px;
+        }
+
+        footer a:focus-visible {
+            outline-color: var(--yellow);
+        }
+
+        /* Alto contraste do sistema */
+        @media (forced-colors: active) {
+            .site-menu,
+            .menu-button,
+            .btn-nav-login,
+            .btn-nav-logout,
+            .btn-cta,
+            .feature-card {
+                border: 1px solid CanvasText;
+            }
+
+            .nav-link[aria-current="page"] {
+                border-color: Highlight;
+            }
+        }
+
+        /* Preferência por redução de movimento */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
             }
         }
     </style>
@@ -309,88 +682,224 @@
 <body>
 
     <!-- Navegação -->
-    <header>
-        <nav>
+    <header class="site-header" id="site-header">
+        <div class="header-inner" id="header-inner">
             <a href="{% url 'uniquiz:home' %}" class="logo">Uni<span>Quiz</span></a>
-            <ul class="nav-links">
-                <li><a href="{% url 'uniquiz:home' %}">Home</a></li>
-                <li><a href="#sobre">Sobre</a></li>
-                {% if user.is_authenticated %}
-                    <li>
-                        {% if user.credencial == 2 %}
-                            <a href="{% url 'uniquiz:tela-professor' %}" class="btn-nav-login">Painel Professor</a>
-                        {% else %}
-                            <a href="{% url 'uniquiz:tela-aluno' %}" class="btn-nav-login">Área do Aluno</a>
-                        {% endif %}
-                    </li>
-                    <li>
-                        <form class="logout-form" action="{% url 'uniquiz:logout' %}" method="POST">
-                            {% csrf_token %}
-                            <button type="submit" class="btn-nav-logout">Sair</button>
-                        </form>
-                    </li>
-                {% else %}
-                    <li><a href="{% url 'uniquiz:login' %}">Login</a></li>
-                    <li><a href="{% url 'uniquiz:cadastro' %}" class="btn-nav-login">Cadastre-se</a></li>
-                {% endif %}
-            </ul>
-        </nav>
+
+            <nav class="site-nav" aria-label="Navegação principal">
+                <button
+                    class="menu-button"
+                    id="menu-button"
+                    type="button"
+                    popovertarget="site-menu"
+                    popovertargetaction="toggle"
+                    aria-controls="site-menu"
+                    aria-expanded="false"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+
+                <ul id="site-menu" class="site-menu" popover="auto">
+                    <li><a href="{% url 'uniquiz:home' %}" class="nav-link" aria-current="page">Home</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    {% if user.is_authenticated %}
+                        <li>
+                            {% if user.credencial == 2 %}
+                                <a href="{% url 'uniquiz:tela-professor' %}" class="btn-nav-login">Painel Professor</a>
+                            {% else %}
+                                <a href="{% url 'uniquiz:tela-aluno' %}" class="btn-nav-login">Área do Aluno</a>
+                            {% endif %}
+                        </li>
+                        <li>
+                            <form class="logout-form" action="{% url 'uniquiz:logout' %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-nav-logout">Sair</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'uniquiz:login' %}" class="nav-link">Login</a></li>
+                        <li><a href="{% url 'uniquiz:cadastro' %}" class="btn-nav-login">Cadastre-se</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <!-- Seção Home -->
-    <section id="home">
-        <div class="hero-content">
-            <h1>Sua jornada acadêmica <span>gamificada</span></h1>
-            <p>Aprenda jogando, domine estruturas de dados, hardware e algoritmos, e desafie seus colegas na melhor plataforma de perguntas e respostas focada no Ensino Superior.</p>
-            {% if user.is_authenticated %}
-                {% if user.credencial == 2 %}
-                    <a href="{% url 'uniquiz:tela-professor' %}" class="btn-cta">Acessar Painel do Professor</a>
+    <main>
+        <!-- Seção Home -->
+        <section id="home">
+            <div class="hero-content">
+                <h1>Sua jornada acadêmica <span>gamificada</span></h1>
+                <p>Aprenda jogando, domine estruturas de dados, hardware e algoritmos, e desafie seus colegas na melhor plataforma de perguntas e respostas focada no Ensino Superior.</p>
+                {% if user.is_authenticated %}
+                    {% if user.credencial == 2 %}
+                        <a href="{% url 'uniquiz:tela-professor' %}" class="btn-cta">Acessar Painel do Professor</a>
+                    {% else %}
+                        <a href="{% url 'uniquiz:tela-aluno' %}" class="btn-cta">Ir para Área do Aluno</a>
+                    {% endif %}
                 {% else %}
-                    <a href="{% url 'uniquiz:tela-aluno' %}" class="btn-cta">Ir para Área do Aluno</a>
+                    <a href="{% url 'uniquiz:cadastro' %}" class="btn-cta">Começar Agora</a>
                 {% endif %}
-            {% else %}
-                <a href="{% url 'uniquiz:cadastro' %}" class="btn-cta">Começar Agora</a>
-            {% endif %}
-        </div>
-    </section>
+            </div>
+        </section>
 
-    <!-- Seção Sobre -->
-    <section id="sobre">
-        <h2 class="section-title">Por que usar o UniQuiz?</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <h3>Interativo e Dinâmico</h3>
-                <p>Abandone a teoria maçante. Resolva quizzes elaborados especificamente para a engenharia da computação.</p>
+        <!-- Seção Sobre -->
+        <section id="sobre" aria-labelledby="sobre-titulo">
+            <h2 id="sobre-titulo" class="section-title">Por que usar o UniQuiz?</h2>
+            <div class="features-container">
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <h3>Interativo e Dinâmico</h3>
+                        <p>Abandone a teoria maçante. Resolva quizzes elaborados especificamente para a engenharia da computação.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Competição Saudável</h3>
+                        <p>Suba no ranking da universidade testando seus conhecimentos de forma lúdica.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Foco no Aprendizado</h3>
+                        <p>Receba feedback na hora sobre a alternativa correta para consolidar seus conhecimentos.</p>
+                    </article>
+                </div>
             </div>
-            <div class="feature-card">
-                <h3>Competição Saudável</h3>
-                <p>Suba no ranking da universidade testando seus conhecimentos de forma lúdica.</p>
-            </div>
-            <div class="feature-card">
-                <h3>Foco no Aprendizado</h3>
-                <p>Receba feedback na hora sobre a alternativa correta para consolidar seus conhecimentos.</p>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Rodapé e Contato -->
     <footer id="contato">
         <div class="footer-content">
             <h2>Fale com a Equipe</h2>
             <p>Tem alguma dúvida, encontrou um bug no jogo ou quer propor uma parceria? Entre em contato conosco.</p>
-            
+
             <div class="contact-links">
                 <a href="mailto:suporte@uniquiz.com.br">suporte@uniquiz.com.br</a>
                 <a href="#">Instagram</a>
                 <a href="#">LinkedIn</a>
                 <a href="#">GitHub</a>
             </div>
-            
+
             <div class="copyright">
                 &copy; 2026 UniQuiz. Todos os direitos reservados.
             </div>
         </div>
     </footer>
+
+    <script>
+        (() => {
+            const header = document.getElementById('site-header');
+            const inner = document.getElementById('header-inner');
+            const menuButton = document.getElementById('menu-button');
+            const menu = document.getElementById('site-menu');
+            if (!header || !inner || !menuButton || !menu) return;
+
+            const hasNativePopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+
+            if (!hasNativePopover) {
+                const script = document.createElement('script');
+                script.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+                script.defer = true;
+                document.head.appendChild(script);
+            }
+
+            let lastCollapsedWidth = 0;
+
+            const updateHeaderOffset = () => {
+                document.documentElement.style.setProperty(
+                    '--header-offset',
+                    `${Math.ceil(header.getBoundingClientRect().height) + 12}px`
+                );
+            };
+
+            const isMenuOpen = () => {
+                try {
+                    return menu.matches(':popover-open');
+                } catch {
+                    return menu.classList.contains(':popover-open');
+                }
+            };
+
+            const syncLayout = (force = false) => {
+                const currentWidth = Math.round(header.clientWidth);
+                const currentlyWide = header.classList.contains('is-wide');
+
+                if (!force && !currentlyWide && currentWidth <= lastCollapsedWidth) {
+                    updateHeaderOffset();
+                    return;
+                }
+
+                const wasOpen = !currentlyWide && isMenuOpen();
+
+                header.classList.add('is-measuring');
+                menu.removeAttribute('popover');
+                header.classList.add('is-wide');
+
+                const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+
+                if (fitsInline) {
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    lastCollapsedWidth = 0;
+                } else {
+                    header.classList.remove('is-wide');
+                    menu.setAttribute('popover', 'auto');
+                    lastCollapsedWidth = currentWidth;
+                    if (wasOpen && typeof menu.showPopover === 'function') {
+                        try {
+                            menu.showPopover();
+                        } catch {
+                            /* ignorado caso o polyfill ainda esteja carregando */
+                        }
+                    }
+                }
+
+                updateHeaderOffset();
+                requestAnimationFrame(() => header.classList.remove('is-measuring'));
+            };
+
+            menu.addEventListener('toggle', (event) => {
+                menuButton.setAttribute('aria-expanded', String(event.newState === 'open'));
+            });
+
+            menu.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', () => {
+                    if (!header.classList.contains('is-wide') && typeof menu.hidePopover === 'function') {
+                        try {
+                            menu.hidePopover();
+                        } catch {
+                            /* ignorado se o popover já estiver fechado */
+                        }
+                    }
+                });
+            });
+
+            let rafId = 0;
+            const scheduleSync = (force = false) => {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(() => {
+                    rafId = 0;
+                    syncLayout(force);
+                });
+            };
+
+            if (typeof ResizeObserver === 'function') {
+                const observer = new ResizeObserver(() => scheduleSync(false));
+                observer.observe(header);
+                observer.observe(menu);
+            } else {
+                window.addEventListener('resize', () => scheduleSync(true));
+            }
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => scheduleSync(true));
+            }
+
+            syncLayout(true);
+        })();
+    </script>
 
 </body>
 </html>
