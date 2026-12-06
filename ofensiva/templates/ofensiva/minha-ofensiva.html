@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+{% load humanize %}
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Ofensiva - UniQuiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #ff595e;
+            --yellow: #ffca3a;
+            --green: #8ac926;
+            --blue: #1982c4;
+            --purple: #6a4c93;
+
+            --bg-light: #f9f9fc;
+            --text-dark: #2d3142;
+            --text-muted: #555a6e;
+            --border-soft: #e2e5ef;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, rgba(255, 202, 58, 0.10) 0%, rgba(106, 76, 147, 0.08) 100%);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+
+        .site-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 5%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--purple);
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .user-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn-back-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-height: 40px;
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-soft);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-back-nav:hover {
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        .btn-logout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 0.45rem 1.2rem;
+            border-radius: 25px;
+            background-color: rgba(255, 89, 94, 0.1);
+            color: var(--red);
+            font: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: var(--red);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.5rem 5% 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hero-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: rgba(255, 202, 58, 0.28);
+            color: #7c5600;
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 0.35rem 1rem;
+            border-radius: 25px;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-header h1 {
+            font-size: clamp(1.9rem, 4vw, 2.5rem);
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-header h1 span {
+            color: var(--purple);
+        }
+
+        .hero-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .streak-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border-top: 6px solid var(--yellow);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card--blue {
+            border-top-color: var(--blue);
+        }
+
+        .card--full {
+            grid-column: 1 / -1;
+            border-top-color: var(--purple);
+        }
+
+        .streak-number {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--purple);
+        }
+
+        .streak-sub {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .status-pill {
+            align-self: flex-start;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+        }
+
+        .status-pill--done {
+            background-color: rgba(138, 201, 38, 0.2);
+            color: #456d09;
+        }
+
+        .status-pill--pending {
+            background-color: rgba(255, 202, 58, 0.28);
+            color: #7c5600;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .day-box {
+            background-color: var(--bg-light);
+            border: 2px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 0.9rem 0.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .day-box.is-active {
+            background-color: rgba(138, 201, 38, 0.16);
+            border-color: var(--green);
+        }
+
+        .day-box.is-today {
+            box-shadow: 0 0 0 2px rgba(106, 76, 147, 0.25);
+        }
+
+        .day-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .day-date {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .day-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #456d09;
+        }
+
+        .day-box:not(.is-active) .day-badge {
+            color: var(--text-muted);
+        }
+
+        .actions-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-play {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0.75rem 1.4rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-play--blue {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-play--blue:hover {
+            background-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .btn-play--red {
+            background-color: var(--red);
+            color: var(--white);
+        }
+
+        .btn-play--red:hover {
+            background-color: var(--yellow);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        .site-footer {
+            background-color: var(--purple);
+            color: var(--white);
+            padding: 1.75rem 5%;
+            text-align: center;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .footer-inner a {
+            color: var(--yellow);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .streak-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .week-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .week-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Navegação da ofensiva de estudos">
+            <a href="{% url 'uniquiz:home' %}" class="logo">Uni<span>Quiz</span></a>
+
+            <div class="user-bar">
+                <a href="{% url 'uniquiz:tela-aluno' %}" class="btn-back-nav">&larr; Área do Aluno</a>
+                <form action="{% url 'uniquiz:logout' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">Sair</button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-header">
+            <span class="hero-tag">Constância nos Estudos</span>
+            <h1>Minha <span>Ofensiva</span></h1>
+            <p>Acompanhe quantos dias seguidos você vem praticando no UniQuiz e mantenha o ritmo.</p>
+        </section>
+
+        <section class="streak-grid" aria-label="Resumo da ofensiva">
+            <article class="card">
+                <h2>Dias Seguidos</h2>
+                <div class="streak-number">
+                    {{ dias_seguidos|intcomma }} dia{% if dias_seguidos != 1 %}s{% endif %}
+                </div>
+                <p class="streak-sub">Sequência ativa de dias consecutivos estudando na plataforma.</p>
+                {% if estudou_hoje %}
+                    <span class="status-pill status-pill--done">Estudo de hoje registrado</span>
+                {% else %}
+                    <span class="status-pill status-pill--pending">Ainda não estudou hoje</span>
+                {% endif %}
+            </article>
+
+            <article class="card card--blue">
+                <h2>Total de Dias Ativos</h2>
+                <div class="streak-number">
+                    {{ total_dias_ativos|intcomma }} dia{% if total_dias_ativos != 1 %}s{% endif %}
+                </div>
+                <p class="streak-sub">Quantidade total de dias diferentes com atividade no modo individual ou 1 vs 1.</p>
+                <div class="actions-row">
+                    <a href="{% url 'uniquiz:modo-individual' %}" class="btn-play btn-play--blue">Jogar Individual</a>
+                    <a href="{% url 'uniquiz:modo-competitivo' %}" class="btn-play btn-play--red">Duelo 1 vs 1</a>
+                </div>
+            </article>
+
+            <article class="card card--full">
+                <h2>Últimos 7 Dias</h2>
+                <div class="week-grid">
+                    {% for item in ultimos_7_dias %}
+                        <div class="day-box {% if item.estudou %}is-active{% endif %} {% if item.eh_hoje %}is-today{% endif %}">
+                            <span class="day-name">{{ item.dia_semana }}{% if item.eh_hoje %} (Hoje){% endif %}</span>
+                            <span class="day-date">{{ item.data|date:"d/m" }}</span>
+                            <span class="day-badge">{% if item.estudou %}Ativo{% else %}Sem registro{% endif %}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>&copy; 2026 UniQuiz. Todos os direitos reservados.</span>
+            <a href="{% url 'uniquiz:tela-aluno' %}">Voltar para a Área do Aluno</a>
+        </div>
+    </footer>
+
+</body>
+</html>

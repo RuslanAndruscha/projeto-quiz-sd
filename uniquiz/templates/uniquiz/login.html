@@ -1,3 +1,5 @@
+{% load socialaccount %}
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -270,6 +272,62 @@
                 animation-duration: 0.01ms !important;
             }
         }
+
+        .forgot-password {
+            text-align: right;
+            margin-block: -0.5rem 1rem;
+        }
+
+        .forgot-password a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: var(--target-size);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--blue);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .google-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            inline-size: 100%;
+            min-block-size: max(var(--target-size), 50px);
+            margin-block-start: 1rem;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--border-soft);
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 0.98rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+        }
+
+        .google-login:active {
+            transform: scale(0.985);
+        }
+
+        @media (hover: hover) {
+            .forgot-password a:hover {
+                color: var(--purple);
+            }
+
+            .google-login:hover {
+                border-color: var(--blue);
+                box-shadow: 0 0 0 3px rgba(25, 130, 196, 0.15);
+            }
+        }
+
+        .google-login img {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
     </style>
 </head>
 <body>
@@ -304,9 +362,17 @@
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="password" placeholder="••••••••" autocomplete="current-password" required>
             </div>
+
+            <p class="forgot-password">
+                <a href="{% url 'account_reset_password' %}">Esqueci minha senha</a>
+            </p>
             
             <button type="submit" class="btn-submit">Entrar na Plataforma</button>
         </form>
+        <a class="google-login" href="{% provider_login_url 'google' %}">
+            <img src="https://developers.google.com/identity/images/g-logo.png" alt="">
+            Entrar com Google
+        </a>
 
         <a href="{% url 'uniquiz:cadastro' %}" class="register-link">
             Ainda não tem conta? <span>Cadastre-se aqui</span>

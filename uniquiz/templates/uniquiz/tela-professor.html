@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -720,6 +721,7 @@
             font-size: 0.92rem;
             font-weight: 600;
             cursor: pointer;
+            text-decoration: none;
             transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
 
@@ -774,6 +776,25 @@
             display: grid;
             grid-template-columns: 1fr;
             gap: clamp(1rem, 2.5vw, 1.35rem);
+        }
+
+        /* Paginação */
+        .pagination-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            margin-block-start: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .pagination-nav a {
+            text-decoration: none;
+        }
+
+        .pagination-page {
+            min-block-size: max(var(--target-size), 42px);
+            padding: 0.5rem 0.95rem;
         }
 
         /* Card de Pergunta estilo App de Quiz */
@@ -1604,7 +1625,7 @@
                     </span>
                     <div>
                         <span class="stat-label">Minhas Perguntas</span>
-                        <span class="stat-value" id="stat-total-questions">{{ perguntas|length }}</span>
+                        <span class="stat-value" id="stat-total-questions">{{ total_perguntas_autor|default:perguntas|length|intcomma }}</span>
                     </div>
                 </div>
 
@@ -1616,7 +1637,7 @@
                     </span>
                     <div>
                         <span class="stat-label">Suas Categorias</span>
-                        <span class="stat-value" id="stat-total-categories">{{ categorias|length }}</span>
+                        <span class="stat-value" id="stat-total-categories">{{ categorias|length|intcomma }}</span>
                     </div>
                 </div>
 
@@ -1697,7 +1718,7 @@
                             <div class="question-meta">
                                 <span class="tag tag-category">{{ pergunta.categoria.nome }}</span>
                                 <span class="tag tag-level-{{ pergunta.nivel }}">{{ pergunta.get_nivel_display }}</span>
-                                <span class="tag tag-points">{{ pergunta.pontuacao }} pts</span>
+                                <span class="tag tag-points">{{ pergunta.pontuacao|intcomma }} pts</span>
                                 {% if pergunta.autor %}
                                     <span class="tag tag-category">Prof. {{ pergunta.autor.first_name|default:pergunta.autor.username }} {{ pergunta.autor.last_name }}</span>
                                 {% endif %}
@@ -1747,6 +1768,26 @@
                     </article>
                 {% endfor %}
             </div>
+
+            {% if page_obj and page_obj.paginator.num_pages > 1 %}
+                <nav class="pagination-nav" aria-label="Paginação das perguntas">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" class="btn-secondary">&larr; Anterior</a>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <span class="btn-primary pagination-page">{{ num }}</span>
+                        {% else %}
+                            <a href="?page={{ num }}" class="btn-secondary pagination-page">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" class="btn-secondary">Próxima &rarr;</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
 
             <!-- Estado Vazio (quando filtros não retornam resultados ou banco está vazio) -->
             <div class="empty-state" id="empty-state" {% if perguntas %}hidden{% endif %}>
@@ -2004,11 +2045,10 @@
                     if (isVisible) visibleCount += 1;
                 });
 
-                statTotalQuestions.textContent = String(cards.length);
                 statTotalCategories.textContent = String(categoriesSet.size);
                 resultsCount.textContent = visibleCount === 1
-                    ? 'Exibindo 1 pergunta'
-                    : `Exibindo ${visibleCount} de ${cards.length} perguntas`;
+                    ? 'Exibindo 1 pergunta nesta página'
+                    : `Exibindo ${visibleCount} de ${cards.length} perguntas nesta página`;
                 emptyState.hidden = visibleCount > 0;
             }
 
@@ -2315,6 +2355,8 @@
                 } else {
                     questionsList.prepend(newCard);
                     showFeedback('Nova pergunta adicionada ao banco do quiz!');
+                    const currentTotal = Number(statTotalQuestions.textContent.replace(/\D/g, '')) || 0;
+                    statTotalQuestions.textContent = String(currentTotal + 1);
                 }
 
                 updateStatsAndFilters();
@@ -2333,6 +2375,8 @@
                     activeCard.remove();
                     activeCard = null;
                     showFeedback('Pergunta removida do banco do quiz.');
+                    const currentTotal = Number(statTotalQuestions.textContent.replace(/\D/g, '')) || 0;
+                    statTotalQuestions.textContent = String(Math.max(0, currentTotal - 1));
                     updateStatsAndFilters();
                 }
 

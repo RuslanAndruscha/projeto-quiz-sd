@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -910,7 +911,7 @@
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
                     </svg>
-                    <span>Sessão: {{ sessao.pontuacao_final }} pts</span>
+                    <span>Sessão: {{ sessao.pontuacao_final|intcomma }} pts</span>
                 </div>
 
                 {% if modo == 'pergunta' %}
@@ -957,7 +958,7 @@
                 <div class="question-meta">
                     <span class="tag tag-category">{{ pergunta.categoria.nome }}</span>
                     <span class="tag tag-level-{{ pergunta.nivel }}">{{ pergunta.get_nivel_display }}</span>
-                    <span class="tag tag-points">Vale {{ pergunta.pontuacao }} pts</span>
+                    <span class="tag tag-points">Vale {{ pergunta.pontuacao|intcomma }} pts</span>
                     {% if pergunta.autor %}
                         <span class="tag tag-category">Prof. {{ pergunta.autor.first_name|default:pergunta.autor.username }} {{ pergunta.autor.last_name }}</span>
                     {% endif %}
@@ -1031,7 +1032,7 @@
                             {% endif %}
                         </p>
                     </div>
-                    <span class="feedback-points">+{{ feedback.pontos_ganhos }} pts</span>
+                    <span class="feedback-points">+{{ feedback.pontos_ganhos|intcomma }} pts</span>
                 </div>
 
                 <ul class="alt-feedback-list">
@@ -1081,11 +1082,11 @@
 
                 <div class="result-stats">
                     <div class="result-stat">
-                        <span class="result-stat-value result-stat-value--blue">{{ sessao.pontuacao_final }} pts</span>
+                        <span class="result-stat-value result-stat-value--blue">{{ sessao.pontuacao_final|intcomma }} pts</span>
                         <span class="result-stat-label">Pontos na Sessão</span>
                     </div>
                     <div class="result-stat">
-                        <span class="result-stat-value result-stat-value--green">{{ total_acertos }}/{{ total_respostas }}</span>
+                        <span class="result-stat-value result-stat-value--green">{{ total_acertos|intcomma }}/{{ total_respostas|intcomma }}</span>
                         <span class="result-stat-label">Acertos</span>
                     </div>
                     <div class="result-stat">
@@ -1113,7 +1114,7 @@
                                 <div class="review-top">
                                     <span class="tag tag-category">#{{ item.numero }} • {{ item.pergunta.categoria.nome }}</span>
                                     <span class="status-chip {% if item.acertou %}status-chip--correct{% else %}status-chip--wrong{% endif %}">
-                                        {% if item.acertou %}&#10003; Acertou (+{{ item.pergunta.pontuacao }} pts){% else %}&#10005; Errou{% endif %} • {{ item.tempo }}s
+                                        {% if item.acertou %}&#10003; Acertou (+{{ item.pergunta.pontuacao|intcomma }} pts){% else %}&#10005; Errou{% endif %} • {{ item.tempo }}s
                                     </span>
                                 </div>
                                 <p class="review-question">{{ item.pergunta.texto_pergunta }}</p>

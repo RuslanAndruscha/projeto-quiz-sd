@@ -9,5 +9,15 @@ env/
 __pycache__/
 *.pyc
 
-#Ignorar arquivo com as credenciais
+# Ignorar arquivo com as credenciais
 credenciais.txt
+
+# Docker e segredos (nunca subir para o GitHub)
+.data/
+.env
+.env.prod
+*.pem
+*.pub
+infra/secrets/prod/
+staticfiles/
+infra/secrets/

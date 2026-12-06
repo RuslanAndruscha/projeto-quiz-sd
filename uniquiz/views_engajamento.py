@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.shortcuts import render
 
 from .engajamento import (
@@ -7,6 +8,8 @@ from .engajamento import (
     obter_estatisticas_categorias,
     obter_ranking_global,
 )
+
+ITENS_POR_PAGINA_RANKING = 5
 
 
 @login_required(login_url='uniquiz:login')
@@ -18,7 +21,10 @@ def ranking_global(request):
         (item for item in ranking_completo if item['usuario_id'] == usuario_id_str),
         None,
     )
-    ranking_exibido = ranking_completo[:50]
+
+    paginator = Paginator(ranking_completo, ITENS_POR_PAGINA_RANKING)
+    page_number = request.GET.get('page', 1)
+    page_obj = paginator.get_page(page_number)
 
     estatisticas_categorias = []
     if request.user.credencial == 1:
@@ -28,7 +34,8 @@ def ranking_global(request):
         )
 
     context = {
-        'ranking': ranking_exibido,
+        'ranking': page_obj,
+        'page_obj': page_obj,
         'total_alunos_ranking': len(ranking_completo),
         'meu_resumo': meu_resumo,
         'usuario_id_str': usuario_id_str,

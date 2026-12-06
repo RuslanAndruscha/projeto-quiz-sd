@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -1134,7 +1135,6 @@
     </style>
 </head>
 <body>
-
     <!-- Cabeçalho do Aluno -->
     <header class="site-header" id="site-header">
         <div class="header-inner" id="header-inner">
@@ -1145,9 +1145,8 @@
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
                     </svg>
-                    <span>{% if user.is_authenticated %}{{ user.pontuacao_total }}{% else %}0{% endif %} pts</span>
+                    <span>{% if user.is_authenticated %}{{ user.pontuacao_total|intcomma }}{% else %}0{% endif %} pts</span>
                 </div>
-
                 <nav class="site-nav" aria-label="Navegação principal do aluno">
                     <button
                         class="menu-button"
@@ -1188,6 +1187,13 @@
                                 <span class="student-role">Perfil Aluno</span>
                             </div>
                         </div>
+
+                        <a href="{% url 'ofensiva:minha-ofensiva' %}" class="btn-ranking">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                            </svg>
+                            <span>Ver Minha Ofensiva</span>
+                        </a>
 
                         <a href="{% url 'uniquiz:ranking-global' %}" class="btn-ranking">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1266,7 +1272,7 @@
                     </span>
                     <div>
                         <span class="stat-label">Pontuação Acumulada</span>
-                        <span class="stat-value">{% if user.is_authenticated %}{{ user.pontuacao_total }}{% else %}0{% endif %} pontos</span>
+                        <span class="stat-value">{% if user.is_authenticated %}{{ user.pontuacao_total|intcomma }}{% else %}0{% endif %} pontos</span>
                     </div>
                 </div>
 

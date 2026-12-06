@@ -18,5 +18,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('',include('uniquiz.urls')),
+    path('accounts/', include('allauth.urls')),
     path('admin/', admin.site.urls),
+    path('ofensiva/', include('ofensiva.urls')),
 ]

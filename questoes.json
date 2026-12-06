@@ -1,0 +1,2471 @@
+[
+  {
+    "model": "uniquiz.categoria",
+    "pk": 1,
+    "fields": {
+      "nome": "Algoritmos",
+      "descricao": ""
+    }
+  },
+  {
+    "model": "uniquiz.categoria",
+    "pk": 2,
+    "fields": {
+      "nome": "Estruturas de Dados",
+      "descricao": "Pilhas, filas, listas, árvores, tabelas hash e grafos aplicados à computação."
+    }
+  },
+  {
+    "model": "uniquiz.categoria",
+    "pk": 3,
+    "fields": {
+      "nome": "Hardware",
+      "descricao": "Arquitetura de computadores, organização de memória, processadores e lógica digital."
+    }
+  },
+  {
+    "model": "uniquiz.categoria",
+    "pk": 4,
+    "fields": {
+      "nome": "Banco de Dados",
+      "descricao": "Modelagem relacional, SQL, normalização, índices, transações e propriedades ACID."
+    }
+  },
+  {
+    "model": "uniquiz.categoria",
+    "pk": 5,
+    "fields": {
+      "nome": "Sistemas Distribuídos",
+      "descricao": "Concorrência distribuída, tolerância a falhas, consistência, replicação e comunicação em rede."
+    }
+  },
+  {
+    "model": "uniquiz.categoria",
+    "pk": 6,
+    "fields": {
+      "nome": "Matemática",
+      "descricao": "Cálculo, álgebra linear, matemática discreta, lógica proposicional e probabilidade."
+    }
+  },
+  {
+    "model": "uniquiz.categoria",
+    "pk": 7,
+    "fields": {
+      "nome": "Programação",
+      "descricao": ""
+    }
+  },
+  {
+    "model": "uniquiz.categoria",
+    "pk": 8,
+    "fields": {
+      "nome": "Sistemas Operacionais",
+      "descricao": ""
+    }
+  },
+  {
+    "model": "uniquiz.categoria",
+    "pk": 9,
+    "fields": {
+      "nome": "Engenharia de Software",
+      "descricao": ""
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 1,
+    "fields": {
+      "categoria": 1,
+      "autor": null,
+      "texto_pergunta": "Qual o retorno da serguinte funcao a seguir, sendo a=5 e b=3?\r\nint soma(){\r\n    return a+b;\r\n}",
+      "nivel": 1,
+      "pontuacao": 5
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 2,
+    "fields": {
+      "categoria": 2,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual estrutura de dados segue rigorosamente a política LIFO (Last In, First Out)?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 3,
+    "fields": {
+      "categoria": 2,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual estrutura de dados segue a política FIFO (First In, First Out)?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 4,
+    "fields": {
+      "categoria": 2,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é a complexidade de tempo média para busca de uma chave em uma Tabela Hash bem distribuída?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 5,
+    "fields": {
+      "categoria": 2,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Em uma Árvore Binária de Busca (BST), qual percurso visita os elementos em ordem crescente?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 6,
+    "fields": {
+      "categoria": 2,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é a principal vantagem de uma Lista Encadeada sobre um vetor (array) estático?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 7,
+    "fields": {
+      "categoria": 2,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Em um Min-Heap binário, onde está localizado o menor elemento da estrutura?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 8,
+    "fields": {
+      "categoria": 2,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual propriedade garante que uma Árvore AVL permaneça balanceada após inserções e remoções?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 9,
+    "fields": {
+      "categoria": 2,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual representação de grafo é mais eficiente em memória para grafos esparsos (poucas arestas em relação aos vértices)?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 10,
+    "fields": {
+      "categoria": 1,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual pré-condição é obrigatória para aplicar o algoritmo de Busca Binária em um vetor?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 11,
+    "fields": {
+      "categoria": 1,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é a complexidade de tempo da Busca Binária no pior caso em um vetor de n elementos?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 12,
+    "fields": {
+      "categoria": 1,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual estrutura auxiliar é tipicamente usada na implementação iterativa da Busca em Largura (BFS)?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 13,
+    "fields": {
+      "categoria": 1,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual algoritmo de ordenação utiliza a estratégia \"Dividir e Conquistar\" e garante complexidade O(n log n) mesmo no pior caso?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 14,
+    "fields": {
+      "categoria": 1,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Em qual cenário o Quick Sort clássico (pivô sempre no primeiro elemento) degrada para complexidade O(n²)?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 15,
+    "fields": {
+      "categoria": 1,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual algoritmo encontra o caminho mínimo a partir de uma origem em grafos com pesos de aresta não negativos?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 16,
+    "fields": {
+      "categoria": 1,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual característica define um problema adequado para Programação Dinâmica?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 17,
+    "fields": {
+      "categoria": 1,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é o objetivo do algoritmo de Kruskal em grafos ponderados conexos?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 18,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual unidade interna do processador executa operações aritméticas e lógicas como soma, subtração e AND?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 19,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual nível da hierarquia de memória possui a menor latência de acesso por estar integrado diretamente ao núcleo da CPU?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 20,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Na lógica digital, qual porta lógica retorna saída 1 somente quando TODAS as suas entradas são 1?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 21,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual característica central define a Arquitetura de Von Neumann?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 22,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é a função principal da Memória Cache entre a CPU e a memória RAM?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 23,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "O que significa a técnica de Pipeline em processadores modernos?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 24,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "O que ocorre durante um \"Page Fault\" (falta de página) em um sistema com Memória Virtual?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 25,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual problema de desempenho em pipelines ocorre quando uma instrução depende do resultado de uma instrução anterior ainda não concluída?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 26,
+    "fields": {
+      "categoria": 4,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Na sigla ACID de transações em bancos de dados, o que garante a propriedade de Atomicidade?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 27,
+    "fields": {
+      "categoria": 4,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual comando SQL é usado para desfazer todas as alterações feitas na transação corrente em caso de erro?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 28,
+    "fields": {
+      "categoria": 4,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é o papel principal de uma Chave Estrangeira (FOREIGN KEY) em um banco relacional?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 29,
+    "fields": {
+      "categoria": 4,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual cláusula SQL é utilizada para filtrar grupos resultantes de uma agregação com GROUP BY?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 30,
+    "fields": {
+      "categoria": 4,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual estrutura de dados é a mais amplamente utilizada por SGBDs relacionais para implementar índices ordenados em disco?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 31,
+    "fields": {
+      "categoria": 4,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Uma tabela está na Primeira Forma Normal (1FN) quando:",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 32,
+    "fields": {
+      "categoria": 4,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual anomalia de concorrência ocorre quando uma transação lê dados modificados por outra transação que ainda não realizou COMMIT?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 33,
+    "fields": {
+      "categoria": 4,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual propriedade ACID assegura que, após o COMMIT confirmado, os dados permanecem preservados mesmo em caso de queda de energia?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 34,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Segundo o Teorema CAP, durante uma partição de rede (P) em um sistema distribuído, qual escolha precisa ser priorizada?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 35,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é a função principal de um Balanceador de Carga (Load Balancer) em sistemas distribuídos?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 36,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "O que significa dizer que uma operação distribuída ou endpoint HTTP é idempotente?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 37,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual protocolo/framework de chamada de procedimento remoto utiliza HTTP/2 e Protocol Buffers para comunicação eficiente entre serviços?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 38,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Para que servem os Relógios Lógicos de Lamport em sistemas distribuídos?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 39,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é o objetivo de algoritmos de consenso como Raft e Paxos?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 40,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual padrão arquitetural evita falhas em cascata interrompendo temporariamente chamadas a um serviço remoto instável?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 41,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Em transações distribuídas envolvendo múltiplos bancos independentes, qual protocolo clássico coordena as fases de \"prepare\" e \"commit\"?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 42,
+    "fields": {
+      "categoria": 6,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é o valor de log₂(64)?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 43,
+    "fields": {
+      "categoria": 6,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Na lógica proposicional, se P é Verdadeiro e Q é Falso, qual é o valor lógico da implicação P → Q?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 44,
+    "fields": {
+      "categoria": 6,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é o resto da divisão (aritmética modular) de 29 mod 6?",
+      "nivel": 1,
+      "pontuacao": 10
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 45,
+    "fields": {
+      "categoria": 6,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é a derivada de f(x) = 3x² + 5x - 7 em relação a x?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 46,
+    "fields": {
+      "categoria": 6,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "De quantas maneiras distintas podemos escolher 2 alunos em um grupo de 6 alunos (sem importar a ordem)?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 47,
+    "fields": {
+      "categoria": 6,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é o determinante da matriz 2×2 [[4, 2], [3, 5]]?",
+      "nivel": 2,
+      "pontuacao": 20
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 48,
+    "fields": {
+      "categoria": 6,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual é a negação lógica equivalente à proposição ¬(P ∧ Q) pelas Leis de De Morgan?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 49,
+    "fields": {
+      "categoria": 6,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Ao lançar dois dados honestos de 6 faces, qual é a probabilidade de a soma dos resultados ser igual a 7?",
+      "nivel": 3,
+      "pontuacao": 30
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 50,
+    "fields": {
+      "categoria": 5,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "O que é Python?",
+      "nivel": 1,
+      "pontuacao": 5
+    }
+  },
+  {
+    "model": "uniquiz.pergunta",
+    "pk": 51,
+    "fields": {
+      "categoria": 3,
+      "autor": "4899332a-08aa-456c-9d60-b152aa084141",
+      "texto_pergunta": "Qual componente atua como dispositivo de entrada e saída (híbrido)?",
+      "nivel": 1,
+      "pontuacao": 5
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 1,
+    "fields": {
+      "pergunta": 1,
+      "texto": "5",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 2,
+    "fields": {
+      "pergunta": 1,
+      "texto": "3",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 3,
+    "fields": {
+      "pergunta": 1,
+      "texto": "8",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 4,
+    "fields": {
+      "pergunta": 1,
+      "texto": "2",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 5,
+    "fields": {
+      "pergunta": 2,
+      "texto": "Fila (Queue)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 6,
+    "fields": {
+      "pergunta": 2,
+      "texto": "Pilha (Stack)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 7,
+    "fields": {
+      "pergunta": 2,
+      "texto": "Lista Encadeada Circular",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 8,
+    "fields": {
+      "pergunta": 2,
+      "texto": "Tabela Hash",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 9,
+    "fields": {
+      "pergunta": 3,
+      "texto": "Pilha (Stack)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 10,
+    "fields": {
+      "pergunta": 3,
+      "texto": "Árvore Binária",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 11,
+    "fields": {
+      "pergunta": 3,
+      "texto": "Fila (Queue)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 12,
+    "fields": {
+      "pergunta": 3,
+      "texto": "Heap Máximo",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 13,
+    "fields": {
+      "pergunta": 4,
+      "texto": "O(1)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 14,
+    "fields": {
+      "pergunta": 4,
+      "texto": "O(log n)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 15,
+    "fields": {
+      "pergunta": 4,
+      "texto": "O(n)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 16,
+    "fields": {
+      "pergunta": 4,
+      "texto": "O(n log n)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 17,
+    "fields": {
+      "pergunta": 5,
+      "texto": "Pré-ordem (Pre-order)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 18,
+    "fields": {
+      "pergunta": 5,
+      "texto": "Pós-ordem (Post-order)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 19,
+    "fields": {
+      "pergunta": 5,
+      "texto": "Em-ordem (In-order)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 20,
+    "fields": {
+      "pergunta": 5,
+      "texto": "Busca em Largura (BFS)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 21,
+    "fields": {
+      "pergunta": 6,
+      "texto": "Acesso aleatório por índice em O(1)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 22,
+    "fields": {
+      "pergunta": 6,
+      "texto": "Inserções e remoções no início em O(1) sem realocação contígua",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 23,
+    "fields": {
+      "pergunta": 6,
+      "texto": "Menor consumo de memória por elemento",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 24,
+    "fields": {
+      "pergunta": 6,
+      "texto": "Melhor localidade de cache em todos os casos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 25,
+    "fields": {
+      "pergunta": 7,
+      "texto": "Na folha mais à direita",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 26,
+    "fields": {
+      "pergunta": 7,
+      "texto": "Na raiz do heap",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 27,
+    "fields": {
+      "pergunta": 7,
+      "texto": "No meio do vetor",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 28,
+    "fields": {
+      "pergunta": 7,
+      "texto": "Em qualquer nó folha",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 29,
+    "fields": {
+      "pergunta": 8,
+      "texto": "Todos os nós folhas devem estar no mesmo nível exato",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 30,
+    "fields": {
+      "pergunta": 8,
+      "texto": "O fator de balanceamento de cada nó deve estar entre -1, 0 e +1",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 31,
+    "fields": {
+      "pergunta": 8,
+      "texto": "Cada nó pode ter no máximo 3 filhos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 32,
+    "fields": {
+      "pergunta": 8,
+      "texto": "As chaves duplicadas são sempre inseridas na subárvore esquerda",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 33,
+    "fields": {
+      "pergunta": 9,
+      "texto": "Matriz de Adjacência",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 34,
+    "fields": {
+      "pergunta": 9,
+      "texto": "Lista de Adjacência",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 35,
+    "fields": {
+      "pergunta": 9,
+      "texto": "Matriz de Incidência completa",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 36,
+    "fields": {
+      "pergunta": 9,
+      "texto": "Vetor de Heap",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 37,
+    "fields": {
+      "pergunta": 10,
+      "texto": "O vetor deve possuir tamanho potência de 2",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 38,
+    "fields": {
+      "pergunta": 10,
+      "texto": "Os elementos devem estar previamente ordenados",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 39,
+    "fields": {
+      "pergunta": 10,
+      "texto": "Todos os elementos devem ser números positivos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 40,
+    "fields": {
+      "pergunta": 10,
+      "texto": "O vetor não pode conter números pares",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 41,
+    "fields": {
+      "pergunta": 11,
+      "texto": "O(1)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 42,
+    "fields": {
+      "pergunta": 11,
+      "texto": "O(n)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 43,
+    "fields": {
+      "pergunta": 11,
+      "texto": "O(log n)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 44,
+    "fields": {
+      "pergunta": 11,
+      "texto": "O(n²)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 45,
+    "fields": {
+      "pergunta": 12,
+      "texto": "Pilha",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 46,
+    "fields": {
+      "pergunta": 12,
+      "texto": "Fila",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 47,
+    "fields": {
+      "pergunta": 12,
+      "texto": "Árvore Rubro-Negra",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 48,
+    "fields": {
+      "pergunta": 12,
+      "texto": "Tabela Hash ordenada",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 49,
+    "fields": {
+      "pergunta": 13,
+      "texto": "Bubble Sort",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 50,
+    "fields": {
+      "pergunta": 13,
+      "texto": "Insertion Sort",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 51,
+    "fields": {
+      "pergunta": 13,
+      "texto": "Merge Sort",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 52,
+    "fields": {
+      "pergunta": 13,
+      "texto": "Selection Sort",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 53,
+    "fields": {
+      "pergunta": 14,
+      "texto": "Quando o vetor possui elementos aleatórios",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 54,
+    "fields": {
+      "pergunta": 14,
+      "texto": "Quando o vetor já está ordenado ou inversamente ordenado",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 55,
+    "fields": {
+      "pergunta": 14,
+      "texto": "Quando o tamanho do vetor é ímpar",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 56,
+    "fields": {
+      "pergunta": 14,
+      "texto": "Quando todos os números são inteiros positivos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 57,
+    "fields": {
+      "pergunta": 15,
+      "texto": "Algoritmo de Dijkstra",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 58,
+    "fields": {
+      "pergunta": 15,
+      "texto": "Algoritmo de Kruskal",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 59,
+    "fields": {
+      "pergunta": 15,
+      "texto": "Ordenação Topológica",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 60,
+    "fields": {
+      "pergunta": 15,
+      "texto": "Busca em Profundidade (DFS)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 61,
+    "fields": {
+      "pergunta": 16,
+      "texto": "Subproblemas sobrepostos e subestrutura ótima",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 62,
+    "fields": {
+      "pergunta": 16,
+      "texto": "Ausência total de recursão possível",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 63,
+    "fields": {
+      "pergunta": 16,
+      "texto": "Complexidade sempre linear O(n)",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 64,
+    "fields": {
+      "pergunta": 16,
+      "texto": "Uso exclusivo de escolhas gulosas locais sem revisão",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 65,
+    "fields": {
+      "pergunta": 17,
+      "texto": "Encontrar componentes fortemente conexos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 66,
+    "fields": {
+      "pergunta": 17,
+      "texto": "Construir uma Árvore Geradora Mínima (MST)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 67,
+    "fields": {
+      "pergunta": 17,
+      "texto": "Detectar o maior fluxo em uma rede",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 68,
+    "fields": {
+      "pergunta": 17,
+      "texto": "Colorir o grafo com o número mínimo de cores",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 69,
+    "fields": {
+      "pergunta": 18,
+      "texto": "Unidade Lógica e Aritmética (ULA/ALU)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 70,
+    "fields": {
+      "pergunta": 18,
+      "texto": "Controlador DMA",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 71,
+    "fields": {
+      "pergunta": 18,
+      "texto": "Barramento PCIe",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 72,
+    "fields": {
+      "pergunta": 18,
+      "texto": "Memória ROM",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 73,
+    "fields": {
+      "pergunta": 19,
+      "texto": "Registradores da CPU",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 74,
+    "fields": {
+      "pergunta": 19,
+      "texto": "Memória RAM DDR5",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 75,
+    "fields": {
+      "pergunta": 19,
+      "texto": "SSD NVMe",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 76,
+    "fields": {
+      "pergunta": 19,
+      "texto": "Cache L3 compartilhada",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 77,
+    "fields": {
+      "pergunta": 20,
+      "texto": "OR",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 78,
+    "fields": {
+      "pergunta": 20,
+      "texto": "XOR",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 79,
+    "fields": {
+      "pergunta": 20,
+      "texto": "AND",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 80,
+    "fields": {
+      "pergunta": 20,
+      "texto": "NOR",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 81,
+    "fields": {
+      "pergunta": 21,
+      "texto": "Instruções e dados compartilham a mesma memória e barramento principal",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 82,
+    "fields": {
+      "pergunta": 21,
+      "texto": "Uso obrigatório de múltiplos núcleos físicos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 83,
+    "fields": {
+      "pergunta": 21,
+      "texto": "Separação física permanente entre memória de dados e de instruções",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 84,
+    "fields": {
+      "pergunta": 21,
+      "texto": "Execução exclusiva de código interpretado em nuvem",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 85,
+    "fields": {
+      "pergunta": 22,
+      "texto": "Armazenar arquivos permanentemente quando o computador é desligado",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 86,
+    "fields": {
+      "pergunta": 22,
+      "texto": "Reduzir o tempo médio de acesso explorando localidade temporal e espacial",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 87,
+    "fields": {
+      "pergunta": 22,
+      "texto": "Substituir completamente a necessidade de registradores",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 88,
+    "fields": {
+      "pergunta": 22,
+      "texto": "Converter sinais digitais em sinais analógicos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 89,
+    "fields": {
+      "pergunta": 23,
+      "texto": "Compactação automática de arquivos no disco rígido",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 90,
+    "fields": {
+      "pergunta": 23,
+      "texto": "Sobreposição da execução de diferentes estágios de múltiplas instruções simultaneamente",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 91,
+    "fields": {
+      "pergunta": 23,
+      "texto": "Desligamento de núcleos ociosos para economia de energia",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 92,
+    "fields": {
+      "pergunta": 23,
+      "texto": "Criptografia em tempo real da memória RAM",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 93,
+    "fields": {
+      "pergunta": 24,
+      "texto": "A CPU queima permanentemente um setor da cache L1",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 94,
+    "fields": {
+      "pergunta": 24,
+      "texto": "O sistema operacional precisa carregar a página ausente da memória secundária para a RAM",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 95,
+    "fields": {
+      "pergunta": 24,
+      "texto": "O barramento de dados entra em curto-circuito lógico",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 96,
+    "fields": {
+      "pergunta": 24,
+      "texto": "O compilador recompila o binário em tempo de execução",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 97,
+    "fields": {
+      "pergunta": 25,
+      "texto": "Hazard de Dados (Data Hazard)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 98,
+    "fields": {
+      "pergunta": 25,
+      "texto": "Fragmentação Externa",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 99,
+    "fields": {
+      "pergunta": 25,
+      "texto": "Thrashing de Disco",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 100,
+    "fields": {
+      "pergunta": 25,
+      "texto": "Deadlock de Impressão",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 101,
+    "fields": {
+      "pergunta": 26,
+      "texto": "Os dados são compactados automaticamente em disco",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 102,
+    "fields": {
+      "pergunta": 26,
+      "texto": "Todas as operações da transação são concluídas com sucesso ou todas são revertidas (tudo ou nada)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 103,
+    "fields": {
+      "pergunta": 26,
+      "texto": "Múltiplas tabelas compartilham a mesma chave primária",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 104,
+    "fields": {
+      "pergunta": 26,
+      "texto": "Consultas SELECT nunca utilizam índices",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 105,
+    "fields": {
+      "pergunta": 27,
+      "texto": "COMMIT",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 106,
+    "fields": {
+      "pergunta": 27,
+      "texto": "ROLLBACK",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 107,
+    "fields": {
+      "pergunta": 27,
+      "texto": "TRUNCATE",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 108,
+    "fields": {
+      "pergunta": 27,
+      "texto": "ALTER",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 109,
+    "fields": {
+      "pergunta": 28,
+      "texto": "Ordenar alfabeticamente os resultados de uma consulta",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 110,
+    "fields": {
+      "pergunta": 28,
+      "texto": "Garantir integridade referencial entre registros de duas tabelas",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 111,
+    "fields": {
+      "pergunta": 28,
+      "texto": "Criptografar senhas de usuários no banco",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 112,
+    "fields": {
+      "pergunta": 28,
+      "texto": "Aumentar o limite de caracteres de campos VARCHAR",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 113,
+    "fields": {
+      "pergunta": 29,
+      "texto": "WHERE",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 114,
+    "fields": {
+      "pergunta": 29,
+      "texto": "HAVING",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 115,
+    "fields": {
+      "pergunta": 29,
+      "texto": "ORDER BY",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 116,
+    "fields": {
+      "pergunta": 29,
+      "texto": "DISTINCT",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 117,
+    "fields": {
+      "pergunta": 30,
+      "texto": "B-Tree / B+Tree",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 118,
+    "fields": {
+      "pergunta": 30,
+      "texto": "Pilha encadeada",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 119,
+    "fields": {
+      "pergunta": 30,
+      "texto": "Grafo bipartido",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 120,
+    "fields": {
+      "pergunta": 30,
+      "texto": "Fila circular",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 121,
+    "fields": {
+      "pergunta": 31,
+      "texto": "Não possui nenhuma chave estrangeira",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 122,
+    "fields": {
+      "pergunta": 31,
+      "texto": "Todos os atributos contêm apenas valores atômicos (indivisíveis), sem grupos repetitivos",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 123,
+    "fields": {
+      "pergunta": 31,
+      "texto": "Possui no máximo três colunas",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 124,
+    "fields": {
+      "pergunta": 31,
+      "texto": "Todos os campos aceitam valores nulos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 125,
+    "fields": {
+      "pergunta": 32,
+      "texto": "Leitura Suja (Dirty Read)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 126,
+    "fields": {
+      "pergunta": 32,
+      "texto": "Deadlock de Rede",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 127,
+    "fields": {
+      "pergunta": 32,
+      "texto": "Overflow de Buffer",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 128,
+    "fields": {
+      "pergunta": 32,
+      "texto": "Perda de Índice",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 129,
+    "fields": {
+      "pergunta": 33,
+      "texto": "Isolamento",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 130,
+    "fields": {
+      "pergunta": 33,
+      "texto": "Durabilidade",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 131,
+    "fields": {
+      "pergunta": 33,
+      "texto": "Consistência",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 132,
+    "fields": {
+      "pergunta": 33,
+      "texto": "Atomicidade",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 133,
+    "fields": {
+      "pergunta": 34,
+      "texto": "Entre Consistência (C) e Disponibilidade (A)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 134,
+    "fields": {
+      "pergunta": 34,
+      "texto": "Entre Criptografia e Compressão",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 135,
+    "fields": {
+      "pergunta": 34,
+      "texto": "Entre Latência de CPU e Tamanho de Disco",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 136,
+    "fields": {
+      "pergunta": 34,
+      "texto": "Entre HTTP e SMTP",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 137,
+    "fields": {
+      "pergunta": 35,
+      "texto": "Compilar o código-fonte em linguagem de máquina",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 138,
+    "fields": {
+      "pergunta": 35,
+      "texto": "Distribuir requisições entre múltiplos servidores para aumentar escalabilidade e disponibilidade",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 139,
+    "fields": {
+      "pergunta": 35,
+      "texto": "Substituir o banco de dados relacional por arquivos CSV",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 140,
+    "fields": {
+      "pergunta": 35,
+      "texto": "Bloquear permanentemente todo o tráfego HTTPS",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 141,
+    "fields": {
+      "pergunta": 36,
+      "texto": "Só pode ser executado uma única vez na história do sistema",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 142,
+    "fields": {
+      "pergunta": 36,
+      "texto": "Executar a operação múltiplas vezes produz o mesmo efeito final de executá-la uma única vez",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 143,
+    "fields": {
+      "pergunta": 36,
+      "texto": "Sempre retorna dados diferentes a cada chamada",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 144,
+    "fields": {
+      "pergunta": 36,
+      "texto": "Dispensa qualquer tipo de autenticação",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 145,
+    "fields": {
+      "pergunta": 37,
+      "texto": "gRPC",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 146,
+    "fields": {
+      "pergunta": 37,
+      "texto": "FTP",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 147,
+    "fields": {
+      "pergunta": 37,
+      "texto": "Telnet",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 148,
+    "fields": {
+      "pergunta": 37,
+      "texto": "POP3",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 149,
+    "fields": {
+      "pergunta": 38,
+      "texto": "Sincronizar o fuso horário local de monitores",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 150,
+    "fields": {
+      "pergunta": 38,
+      "texto": "Estabelecer uma ordenação causal (happened-before) entre eventos sem depender de relógios físicos perfeitos",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 151,
+    "fields": {
+      "pergunta": 38,
+      "texto": "Medir a temperatura do processador em nós remotos",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 152,
+    "fields": {
+      "pergunta": 38,
+      "texto": "Gerar chaves públicas RSA automaticamente",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 153,
+    "fields": {
+      "pergunta": 39,
+      "texto": "Compactar imagens em servidores de mídia",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 154,
+    "fields": {
+      "pergunta": 39,
+      "texto": "Permitir que múltiplos nós concordem sobre um estado ou sequência de valores mesmo diante de falhas",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 155,
+    "fields": {
+      "pergunta": 39,
+      "texto": "Renderizar interfaces HTML no navegador do cliente",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 156,
+    "fields": {
+      "pergunta": 39,
+      "texto": "Converter consultas SQL em JSON",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 157,
+    "fields": {
+      "pergunta": 40,
+      "texto": "Circuit Breaker",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 158,
+    "fields": {
+      "pergunta": 40,
+      "texto": "Singleton",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 159,
+    "fields": {
+      "pergunta": 40,
+      "texto": "Observer",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 160,
+    "fields": {
+      "pergunta": 40,
+      "texto": "Builder",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 161,
+    "fields": {
+      "pergunta": 41,
+      "texto": "Two-Phase Commit (2PC)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 162,
+    "fields": {
+      "pergunta": 41,
+      "texto": "Round-Robin DNS",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 163,
+    "fields": {
+      "pergunta": 41,
+      "texto": "Stop-and-Wait ARQ",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 164,
+    "fields": {
+      "pergunta": 41,
+      "texto": "Token Ring",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 165,
+    "fields": {
+      "pergunta": 42,
+      "texto": "4",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 166,
+    "fields": {
+      "pergunta": 42,
+      "texto": "5",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 167,
+    "fields": {
+      "pergunta": 42,
+      "texto": "6",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 168,
+    "fields": {
+      "pergunta": 42,
+      "texto": "8",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 169,
+    "fields": {
+      "pergunta": 43,
+      "texto": "Verdadeiro",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 170,
+    "fields": {
+      "pergunta": 43,
+      "texto": "Falso",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 171,
+    "fields": {
+      "pergunta": 43,
+      "texto": "Indeterminado",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 172,
+    "fields": {
+      "pergunta": 43,
+      "texto": "Equivalente a P ∨ Q",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 173,
+    "fields": {
+      "pergunta": 44,
+      "texto": "1",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 174,
+    "fields": {
+      "pergunta": 44,
+      "texto": "3",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 175,
+    "fields": {
+      "pergunta": 44,
+      "texto": "5",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 176,
+    "fields": {
+      "pergunta": 44,
+      "texto": "4",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 177,
+    "fields": {
+      "pergunta": 45,
+      "texto": "6x + 5",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 178,
+    "fields": {
+      "pergunta": 45,
+      "texto": "3x + 5",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 179,
+    "fields": {
+      "pergunta": 45,
+      "texto": "6x² + 5",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 180,
+    "fields": {
+      "pergunta": 45,
+      "texto": "x³ + 5",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 181,
+    "fields": {
+      "pergunta": 46,
+      "texto": "12",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 182,
+    "fields": {
+      "pergunta": 46,
+      "texto": "15",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 183,
+    "fields": {
+      "pergunta": 46,
+      "texto": "30",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 184,
+    "fields": {
+      "pergunta": 46,
+      "texto": "36",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 185,
+    "fields": {
+      "pergunta": 47,
+      "texto": "14",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 186,
+    "fields": {
+      "pergunta": 47,
+      "texto": "26",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 187,
+    "fields": {
+      "pergunta": 47,
+      "texto": "8",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 188,
+    "fields": {
+      "pergunta": 47,
+      "texto": "20",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 189,
+    "fields": {
+      "pergunta": 48,
+      "texto": "¬P ∧ ¬Q",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 190,
+    "fields": {
+      "pergunta": 48,
+      "texto": "¬P ∨ ¬Q",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 191,
+    "fields": {
+      "pergunta": 48,
+      "texto": "P ∨ ¬Q",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 192,
+    "fields": {
+      "pergunta": 48,
+      "texto": "P → Q",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 193,
+    "fields": {
+      "pergunta": 49,
+      "texto": "1/12",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 194,
+    "fields": {
+      "pergunta": 49,
+      "texto": "1/6",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 195,
+    "fields": {
+      "pergunta": 49,
+      "texto": "1/9",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 196,
+    "fields": {
+      "pergunta": 49,
+      "texto": "1/3",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 197,
+    "fields": {
+      "pergunta": 50,
+      "texto": "Um carro.",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 198,
+    "fields": {
+      "pergunta": 50,
+      "texto": "Um tipo de arquitetura distribuída.",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 199,
+    "fields": {
+      "pergunta": 50,
+      "texto": "Uma linguagem de programação.",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 200,
+    "fields": {
+      "pergunta": 50,
+      "texto": "Um framework C.",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 201,
+    "fields": {
+      "pergunta": 51,
+      "texto": "Mouse",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 202,
+    "fields": {
+      "pergunta": 51,
+      "texto": "Monitor convencional",
+      "correta": false
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 203,
+    "fields": {
+      "pergunta": 51,
+      "texto": "Tela sensível ao toque (touchscreen)",
+      "correta": true
+    }
+  },
+  {
+    "model": "uniquiz.alternativa",
+    "pk": 204,
+    "fields": {
+      "pergunta": 51,
+      "texto": "Caixa de som",
+      "correta": false
+    }
+  }
+]

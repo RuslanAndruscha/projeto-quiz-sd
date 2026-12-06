@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -846,6 +847,24 @@
             }
         }
 
+        /* Paginação */
+        .pagination-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            margin-block-start: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .pagination-nav .btn-back-nav {
+            inline-size: auto;
+            border-radius: 25px;
+            min-block-size: max(var(--target-size), 40px);
+            padding: 0.4rem 0.95rem;
+            font-size: 0.86rem;
+        }
+
         .empty-note {
             color: var(--text-muted);
             font-size: 0.93rem;
@@ -974,7 +993,7 @@
 
             <div class="header-right">
                 <div class="wins-badge" aria-label="Total de vitórias no 1 vs 1">
-                    <span>&#127942; {{ vitorias_total }} vitória{% if vitorias_total != 1 %}s{% endif %}</span>
+                    <span>&#127942; {{ vitorias_total|intcomma }} vitória{% if vitorias_total != 1 %}s{% endif %}</span>
                 </div>
 
                 <nav class="site-nav" aria-label="Navegação do Modo Competitivo 1 vs 1">
@@ -1071,9 +1090,9 @@
                             <div class="field-group">
                                 <label for="categoria-fila">Tema do Duelo</label>
                                 <select id="categoria-fila" name="categoria">
-                                    <option value="">Modo Geral ({{ qtd_modo_geral }} perguntas)</option>
+                                    <option value="">Modo Geral ({{ qtd_modo_geral|intcomma }} perguntas)</option>
                                     {% for cat in categorias_disponiveis %}
-                                        <option value="{{ cat.id }}">{{ cat.nome }} ({{ cat.qtd_partida }} pergunta{% if cat.qtd_partida != 1 %}s{% endif %})</option>
+                                        <option value="{{ cat.id }}">{{ cat.nome }} ({{ cat.qtd_partida|intcomma }} pergunta{% if cat.qtd_partida != 1 %}s{% endif %})</option>
                                     {% endfor %}
                                 </select>
                             </div>
@@ -1091,9 +1110,9 @@
                             <div class="field-group">
                                 <label for="categoria-privada">Tema da Sala Privada</label>
                                 <select id="categoria-privada" name="categoria">
-                                    <option value="">Modo Geral ({{ qtd_modo_geral }} perguntas)</option>
+                                    <option value="">Modo Geral ({{ qtd_modo_geral|intcomma }} perguntas)</option>
                                     {% for cat in categorias_disponiveis %}
-                                        <option value="{{ cat.id }}">{{ cat.nome }} ({{ cat.qtd_partida }} pergunta{% if cat.qtd_partida != 1 %}s{% endif %})</option>
+                                        <option value="{{ cat.id }}">{{ cat.nome }} ({{ cat.qtd_partida|intcomma }} pergunta{% if cat.qtd_partida != 1 %}s{% endif %})</option>
                                     {% endfor %}
                                 </select>
                             </div>
@@ -1140,7 +1159,7 @@
                             <div class="history-meta">
                                 <span class="history-title">vs {{ item.oponente }}</span>
                                 <span class="history-sub">
-                                    {{ item.categoria }} • {{ item.data_criacao|date:"d/m/Y H:i" }}
+                                    {{ item.categoria }} • {{ item.data_criacao|naturaltime }}
                                     {% if item.motivo == 'desconexao' %} • por desconexão{% endif %}
                                 </span>
                             </div>
@@ -1153,6 +1172,26 @@
                         </li>
                     {% endfor %}
                 </ul>
+
+                {% if page_obj and page_obj.paginator.num_pages > 1 %}
+                    <nav class="pagination-nav" aria-label="Paginação do histórico de duelos">
+                        {% if page_obj.has_previous %}
+                            <a href="?page={{ page_obj.previous_page_number }}" class="btn-back-nav">&larr; Anterior</a>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                                <span class="wins-badge">{{ num }}</span>
+                            {% else %}
+                                <a href="?page={{ num }}" class="btn-back-nav">{{ num }}</a>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}" class="btn-back-nav">Próxima &rarr;</a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
             {% else %}
                 <p class="empty-note">Você ainda não disputou nenhuma partida 1 vs 1. Busque uma partida ou desafie um colega acima!</p>
             {% endif %}

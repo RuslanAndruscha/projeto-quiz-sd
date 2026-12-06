@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load humanize %}
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -956,7 +957,7 @@
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
                     </svg>
-                    <span>{{ user.pontuacao_total }} pts</span>
+                    <span>{{ user.pontuacao_total|intcomma }} pts</span>
                 </div>
 
                 <nav class="site-nav" aria-label="Navegação do Modo Individual">
@@ -1011,7 +1012,7 @@
             <section class="resume-banner" aria-label="Sessão em andamento">
                 <div class="resume-copy">
                     <h2>Você tem uma sessão em andamento!</h2>
-                    <p>Pontuação parcial: <strong>{{ sessao_ativa.pontuacao_final }} pts</strong>. Continue de onde parou ou inicie um novo treino abaixo.</p>
+                    <p>Pontuação parcial: <strong>{{ sessao_ativa.pontuacao_final|intcomma }} pts</strong>. Continue de onde parou ou inicie um novo treino abaixo.</p>
                 </div>
                 <div class="resume-actions">
                     <a href="{% url 'uniquiz:jogar-individual' sessao_ativa.id %}" class="btn-resume">Continuar Sessão &rarr;</a>
@@ -1032,9 +1033,9 @@
                             <div class="field-group">
                                 <label for="categoria">Disciplina / Categoria</label>
                                 <select id="categoria" name="categoria">
-                                    <option value="">Todas as categorias ({{ total_perguntas_disponiveis }} perguntas)</option>
+                                    <option value="">Todas as categorias ({{ total_perguntas_disponiveis|intcomma }} perguntas)</option>
                                     {% for cat in categorias_disponiveis %}
-                                        <option value="{{ cat.id }}">{{ cat.nome }} ({{ cat.total_perguntas }})</option>
+                                        <option value="{{ cat.id }}">{{ cat.nome }} ({{ cat.total_perguntas|intcomma }})</option>
                                     {% endfor %}
                                 </select>
                             </div>
@@ -1103,9 +1104,9 @@
                             {% for item in historico %}
                                 <li class="history-item">
                                     <div class="history-meta">
-                                        <span class="history-score">{{ item.pontuacao_final }} pts</span>
+                                        <span class="history-score">{{ item.pontuacao_final|intcomma }} pts</span>
                                         <span class="history-sub">
-                                            {{ item.total_acertos }}/{{ item.total_respostas }} acertos • {{ item.data_inicio|date:"d/m/Y H:i" }}
+                                            {{ item.total_acertos|intcomma }}/{{ item.total_respostas|intcomma }} acertos • {{ item.data_inicio|naturaltime }}
                                         </span>
                                     </div>
                                     <div class="history-right">
