@@ -205,26 +205,39 @@ def _perguntas_elegiveis():
     )
 
 
-def _sortear_proxima_pergunta(categoria_id, nivel_atual, respondidas_ids, apenas_nivel_exato=False, usuario=None):
+def _sortear_proxima_pergunta(
+    categoria_id,
+    nivel_atual,
+    respondidas_ids,
+    apenas_nivel_exato=False,
+    usuario=None,
+    nivel_filtro=None,
+):
     """Sorteia uma pergunta elegível não respondida respeitando categoria, nível e priorização de erros recentes."""
     base_qs = _perguntas_elegiveis().exclude(id__in=respondidas_ids)
     if categoria_id is not None:
         base_qs = base_qs.filter(categoria_id=categoria_id)
 
-    nivel_seguro = max(1, min(int(nivel_atual or 1), 3))
-
-    if apenas_nivel_exato:
-        niveis_alvo = [nivel_seguro]
+    if nivel_filtro is not None:
+        nivel_seguro = max(1, min(int(nivel_filtro), 3))
+        candidatos = list(
+            base_qs.filter(nivel=nivel_seguro).values_list('id', 'nivel', 'categoria_id')
+        )
     else:
-        # Após acertar, a próxima pergunta vem do nível atual ou de um nível acima (até 3)
-        proximo_nivel = min(nivel_seguro + 1, 3)
-        niveis_alvo = [nivel_seguro] if proximo_nivel == nivel_seguro else [nivel_seguro, proximo_nivel]
+        nivel_seguro = max(1, min(int(nivel_atual or 1), 3))
 
-    candidatos = list(base_qs.filter(nivel__in=niveis_alvo).values_list('id', 'nivel', 'categoria_id'))
+        if apenas_nivel_exato:
+            niveis_alvo = [nivel_seguro]
+        else:
+            # Progressão suave: busca no nível atual ou um nível acima (até 3)
+            proximo_nivel = min(nivel_seguro + 1, 3)
+            niveis_alvo = [nivel_seguro] if proximo_nivel == nivel_seguro else [nivel_seguro, proximo_nivel]
 
-    if not candidatos:
-        # Fallback: busca qualquer pergunta restante no tema/modo caso o nível alvo não tenha perguntas
-        candidatos = list(base_qs.values_list('id', 'nivel', 'categoria_id'))
+        candidatos = list(base_qs.filter(nivel__in=niveis_alvo).values_list('id', 'nivel', 'categoria_id'))
+
+        if not candidatos:
+            # Fallback: busca qualquer pergunta restante no tema/modo caso o nível alvo não tenha perguntas
+            candidatos = list(base_qs.values_list('id', 'nivel', 'categoria_id'))
 
     if not candidatos:
         return None, nivel_seguro
@@ -300,7 +313,10 @@ def modo_individual(request):
 @credencial_requerida(1)
 def iniciar_modo_individual(request):
     categoria_id_raw = request.POST.get('categoria', '').strip()
+    nivel_raw = request.POST.get('nivel', '').strip()
+    quantidade_raw = request.POST.get('quantidade', '5').strip()
     categoria_id = None
+    nivel_filtro = None
 
     if categoria_id_raw:
         try:
@@ -313,19 +329,48 @@ def iniciar_modo_individual(request):
             messages.error(request, 'Categoria selecionada inválida.')
             return redirect('uniquiz:modo-individual')
 
-    nivel_inicial = 1
+    if nivel_raw:
+        if nivel_raw not in ('1', '2', '3'):
+            messages.error(request, 'Nível de dificuldade inválido.')
+            return redirect('uniquiz:modo-individual')
+        nivel_filtro = int(nivel_raw)
+
+    try:
+        quantidade = int(quantidade_raw)
+        if quantidade not in (5, 10, 15):
+            quantidade = 5
+    except ValueError:
+        quantidade = 5
+
+    perguntas_qs = _perguntas_elegiveis()
+    if categoria_id is not None:
+        perguntas_qs = perguntas_qs.filter(categoria_id=categoria_id)
+    if nivel_filtro is not None:
+        perguntas_qs = perguntas_qs.filter(nivel=nivel_filtro)
+
+    total_disponiveis = perguntas_qs.count()
+    if total_disponiveis == 0:
+        messages.warning(
+            request,
+            'Nenhuma pergunta disponível para os filtros escolhidos. Tente selecionar outra categoria ou nível.',
+        )
+        return redirect('uniquiz:modo-individual')
+
+    total_perguntas = min(quantidade, total_disponiveis)
+    nivel_inicial = nivel_filtro or 1
     primeira_pergunta, nivel_sorteado = _sortear_proxima_pergunta(
         categoria_id=categoria_id,
         nivel_atual=nivel_inicial,
         respondidas_ids=[],
         apenas_nivel_exato=True,
         usuario=request.user,
+        nivel_filtro=nivel_filtro,
     )
 
     if primeira_pergunta is None:
         messages.warning(
             request,
-            'Nenhuma pergunta disponível para o tema selecionado.',
+            'Nenhuma pergunta disponível para os filtros escolhidos. Tente selecionar outra categoria ou nível.',
         )
         return redirect('uniquiz:modo-individual')
 
@@ -348,7 +393,9 @@ def iniciar_modo_individual(request):
     request.session['quiz_individual'] = {
         'sessao_id': sessao.id,
         'categoria_id': categoria_id,
+        'nivel_filtro': nivel_filtro,
         'nivel_atual': nivel_sorteado,
+        'total_perguntas': total_perguntas,
         'respondidas_ids': [],
         'pergunta_atual_id': primeira_pergunta.id,
         'pergunta_iniciada_em': time.time(),
@@ -382,6 +429,10 @@ def jogar_individual(request, sessao_id):
         )
         alternativas = list(pergunta.alternativa_set.all().order_by('id'))
         numero_atual = feedback.get('numero_atual', 1)
+        total_perguntas = max(int(estado.get('total_perguntas') or numero_atual), numero_atual)
+        progresso_percentual = (
+            min(100, round((numero_atual / total_perguntas) * 100)) if total_perguntas else 100
+        )
 
         context = {
             'modo': 'feedback',
@@ -389,17 +440,16 @@ def jogar_individual(request, sessao_id):
             'pergunta': pergunta,
             'alternativas': alternativas,
             'feedback': feedback,
-            'game_over': bool(feedback.get('game_over')),
+            'game_over': False,
             'nivel_atual': estado.get('nivel_atual', 1),
             'numero_atual': numero_atual,
-            'total_perguntas': numero_atual,
-            'progresso_percentual': 100 if feedback.get('game_over') else 0,
+            'total_perguntas': total_perguntas,
+            'progresso_percentual': progresso_percentual,
         }
         return render(request, 'uniquiz/quiz-individual.html', context)
 
-    # 2. Exibir resultado final quando a sessão foi concluída (ou Game Over)
+    # 2. Exibir resultado final quando a sessão foi concluída
     if sessao.status == 'finalizada':
-        game_over = bool(estado_valido and estado.get('game_over'))
         if estado_valido:
             request.session.pop('quiz_individual', None)
             request.session.modified = True
@@ -413,8 +463,6 @@ def jogar_individual(request, sessao_id):
         total_respostas = len(logs)
         total_acertos = sum(1 for log in logs if log.acertou)
         total_erros = total_respostas - total_acertos
-        if not game_over and total_erros > 0:
-            game_over = True
 
         taxa_acerto = round((total_acertos / total_respostas) * 100) if total_respostas else 0
         tempo_medio = (
@@ -440,7 +488,7 @@ def jogar_individual(request, sessao_id):
         context = {
             'modo': 'resultado',
             'sessao': sessao,
-            'game_over': game_over,
+            'game_over': False,
             'pontuacao_acumulada_perfil': request.user.pontuacao_total,
             'total_respostas': total_respostas,
             'total_acertos': total_acertos,
@@ -465,8 +513,17 @@ def jogar_individual(request, sessao_id):
     respondidas_ids = list(
         RespostaLog.objects.filter(sessao_individual=sessao).values_list('pergunta_id', flat=True)
     )
+    total_perguntas = int(estado.get('total_perguntas') or 0)
+    if total_perguntas > 0 and len(respondidas_ids) >= total_perguntas:
+        with transaction.atomic():
+            SessaoIndividual.objects.select_for_update().filter(
+                pk=sessao.pk
+            ).update(status='finalizada')
+        return redirect('uniquiz:jogar-individual', sessao_id=sessao.id)
+
     categoria_id = estado.get('categoria_id')
-    nivel_atual = estado.get('nivel_atual', 1)
+    nivel_filtro = estado.get('nivel_filtro')
+    nivel_atual = estado.get('nivel_atual', nivel_filtro or 1)
     pergunta_atual_id = estado.get('pergunta_atual_id')
 
     pergunta = None
@@ -484,6 +541,7 @@ def jogar_individual(request, sessao_id):
             nivel_atual=nivel_atual,
             respondidas_ids=respondidas_ids,
             usuario=request.user,
+            nivel_filtro=nivel_filtro,
         )
         if pergunta is None:
             with transaction.atomic():
@@ -502,6 +560,10 @@ def jogar_individual(request, sessao_id):
 
     alternativas = list(pergunta.alternativa_set.all().order_by('id'))
     numero_atual = len(respondidas_ids) + 1
+    total_exibicao = max(total_perguntas, numero_atual)
+    progresso_percentual = (
+        min(100, round((len(respondidas_ids) / total_exibicao) * 100)) if total_exibicao else 0
+    )
 
     context = {
         'modo': 'pergunta',
@@ -510,8 +572,8 @@ def jogar_individual(request, sessao_id):
         'alternativas': alternativas,
         'nivel_atual': estado.get('nivel_atual', pergunta.nivel),
         'numero_atual': numero_atual,
-        'total_perguntas': numero_atual,
-        'progresso_percentual': 0,
+        'total_perguntas': total_exibicao,
+        'progresso_percentual': progresso_percentual,
     }
     return render(request, 'uniquiz/quiz-individual.html', context)
 
@@ -589,10 +651,6 @@ def responder_individual(request, sessao_id):
                 tempo_resposta_segundos=tempo_resposta,
             )
 
-            game_over = False
-            sessao_concluida = False
-            nivel_base = max(int(estado.get('nivel_atual', 1)), pergunta.nivel)
-
             if acertou:
                 SessaoIndividual.objects.filter(pk=sessao.pk).update(
                     pontuacao_final=F('pontuacao_final') + pontos_ganhos
@@ -600,33 +658,39 @@ def responder_individual(request, sessao_id):
                 Usuario.objects.select_for_update().filter(pk=request.user.pk).update(
                     pontuacao_total=F('pontuacao_total') + pontos_ganhos
                 )
-                respondidas_ids = list(
-                    RespostaLog.objects.filter(sessao_individual=sessao).values_list('pergunta_id', flat=True)
-                )
-                # Ao acertar, a próxima pergunta vem do mesmo nível ou de um nível acima
+
+            respondidas_ids = list(
+                RespostaLog.objects.filter(sessao_individual=sessao).values_list('pergunta_id', flat=True)
+            )
+            total_respondidas = len(respondidas_ids)
+            total_perguntas = int(estado.get('total_perguntas') or 0)
+            nivel_filtro = estado.get('nivel_filtro')
+            nivel_base = max(int(estado.get('nivel_atual', 1)), pergunta.nivel)
+
+            sessao_concluida = False
+            if total_perguntas > 0 and total_respondidas >= total_perguntas:
+                SessaoIndividual.objects.filter(pk=sessao.pk).update(status='finalizada')
+                sessao_concluida = True
+                estado['pergunta_atual_id'] = None
+            else:
+                proximo_nivel_base = nivel_base if acertou else max(1, nivel_base - 1)
                 proxima_pergunta, nivel_sorteado = _sortear_proxima_pergunta(
                     categoria_id=estado.get('categoria_id'),
-                    nivel_atual=nivel_base,
+                    nivel_atual=proximo_nivel_base,
                     respondidas_ids=respondidas_ids,
-                    apenas_nivel_exato=False,
+                    apenas_nivel_exato=not acertou,
                     usuario=request.user,
+                    nivel_filtro=nivel_filtro,
                 )
                 if proxima_pergunta is None:
                     SessaoIndividual.objects.filter(pk=sessao.pk).update(status='finalizada')
                     sessao_concluida = True
                     estado['pergunta_atual_id'] = None
+                    estado['total_perguntas'] = total_respondidas
                 else:
                     estado['nivel_atual'] = nivel_sorteado
                     estado['pergunta_atual_id'] = proxima_pergunta.id
-            else:
-                # Erro encerra a sessão imediatamente em Game Over
-                game_over = True
-                sessao_concluida = True
-                estado['game_over'] = True
-                estado['pergunta_atual_id'] = None
-                SessaoIndividual.objects.filter(pk=sessao.pk).update(status='finalizada')
 
-            total_respondidas = RespostaLog.objects.filter(sessao_individual=sessao).count()
             correta_obj = Alternativa.objects.filter(pergunta=pergunta, correta=True).first()
     except DatabaseError:
         messages.error(request, 'Erro ao registrar sua resposta. A operação foi revertida.')
@@ -639,7 +703,7 @@ def responder_individual(request, sessao_id):
         'alternativa_correta_id': correta_obj.id if correta_obj else None,
         'alternativa_correta_texto': correta_obj.texto if correta_obj else '',
         'acertou': acertou,
-        'game_over': game_over,
+        'game_over': False,
         'pontos_ganhos': pontos_ganhos,
         'tempo_resposta': tempo_resposta,
         'numero_atual': total_respondidas,
